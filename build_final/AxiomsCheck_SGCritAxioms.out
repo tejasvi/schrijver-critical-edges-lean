@@ -1,0 +1,6 @@
+'SGCrit.colouring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SGCrit.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SGCrit.critical_of_SchrijverBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SGCrit.Edge.key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SGCrit.Edge.colour_proper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SGCrit.Example.example_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
