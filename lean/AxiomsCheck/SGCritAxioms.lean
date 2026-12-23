@@ -8,3 +8,9 @@ import SGCrit
 #print axioms SGCrit.Edge.key
 #print axioms SGCrit.Edge.colour_proper
 #print axioms SGCrit.Example.example_2_2
+#print axioms SGCrit.colouring5
+#print axioms SGCrit.thm12
+#print axioms SGCrit.lemma51
+#print axioms SGCrit.lemma51_critical
+#print axioms SGCrit.basic_colouring
+#print axioms SGCrit.Norm5.colorable
