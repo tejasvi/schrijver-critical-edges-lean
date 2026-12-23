@@ -14,3 +14,8 @@ import SGCrit
 #print axioms SGCrit.lemma51_critical
 #print axioms SGCrit.basic_colouring
 #print axioms SGCrit.Norm5.colorable
+#print axioms SGCrit.colouring6
+#print axioms SGCrit.thm13
+#print axioms SGCrit.lemma61
+#print axioms SGCrit.lemma62
+#print axioms SGCrit.Norm6.colorable

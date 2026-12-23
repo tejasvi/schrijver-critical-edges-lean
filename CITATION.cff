@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it as below."
 title: "SGCrit: a Lean 4 check of \"Edges at regular vertices of Schrijver graphs are critical\""
-version: "2"
+version: "3"
 authors:
   - family-names: "Tomar"
     given-names: "Tejasvi Singh"
@@ -21,4 +21,4 @@ references:
       - family-names: "Tomar"
         given-names: "Tejasvi Singh"
     year: 2026
-    doi: "10.5281/zenodo.25545741"
+    doi: "10.5281/zenodo.25554282"
