@@ -1,25 +1,30 @@
-# SGCrit — Lean 4 check of "Edges at regular vertices of Schrijver graphs are critical"
+# SGCrit — Lean 4 check of "Critical edges of Schrijver graphs"
 
 A Lean 4 / Mathlib formalization of Theorems 1.1, 1.2 and 1.3 of the note below, with their proofs through Lemmas 3.1,
-5.1, 6.1 and 6.2, of Lemmas 6.1 and 6.2 in the generality of the note, and a check of Example 2.2 and of the example
-in `SG(12,4)` of Section 7. The two results from the literature that these proofs use, the lower bound of Lovász and
-Schrijver and Theorem 20 of Simonyi and Tardos, are derived here from a single named input: an equivalent form of the
-Borsuk–Ulam theorem for Borsuk graphs (Lovász 1983; Proposition 13 of Simonyi and Tardos), following their Section
-4.1. (The
-note also cites Proposition 21 of Simonyi and Tardos, which the Lean proofs replace by a direct check of the basic
-colouring.)
+5.1, 6.1 and 6.2, of Lemmas 6.1 and 6.2 in the generality of the note, of the contraction lemma (Lemma 7.1) and its
+level form (Corollary 7.3), and of the first sentence of Theorem 1.4 (for `d = 5, 6, 7` and `k > ⌊d/2⌋`, an edge of
+`SG(2k+d,k)` is critical if and only if it is interlacing); and a check of Example 2.2 and of the example in
+`SG(12,4)` of Section 9. The finite case checks of Theorem 1.4 (colourings, vertex lists and the coverage of all
+interlacing edges) are checked by the Lean kernel. The two
+results from the literature that these proofs use, the lower bound of Lovász and Schrijver and Theorem 20 of Simonyi
+and Tardos, are derived here from a single named input: an equivalent form of the Borsuk–Ulam theorem for Borsuk
+graphs (Lovász 1983; Proposition 13 of Simonyi and Tardos), following their Section 4.1. (The note also cites
+Proposition 21 of Simonyi and Tardos, which the Lean proofs replace by a direct check of the basic colouring.)
 
-> Tejasvi Singh Tomar, *Edges at regular vertices of Schrijver graphs are critical* (2026), version 3. Zenodo `10.5281/zenodo.25554282` (concept DOI, all versions: `10.5281/zenodo.25524986`).
+> Tejasvi Singh Tomar, *Critical edges of Schrijver graphs* (2026), version 4. https://doi.org/10.5281/zenodo.25570786
 
-Theorem, lemma and example numbers refer to that version of the note. The Lean statements were compared with the
-version whose `main.tex` has sha256 `be3afb131986a3a2e08c76cb11b26c86a4bbe357c69c785b566fe30f27f6d30c`.
+Theorem, lemma and example numbers refer to that version of the note (versions 1–3 were titled *Edges at regular
+vertices of Schrijver graphs are critical*; their results keep their numbers in version 4, whose remarks section is
+now Section 9). The Lean statements were compared with the version whose `main.tex` has sha256
+`208af824da8b70f1752e66e0910c730299c4e71f4839f5ee403086b77cf9ea0c`.
 
-Version 4 of this record derives the two named inputs of versions 1–3 from the Borsuk graph bound (see "The named
-inputs from the Borsuk graph bound" below), and adds Lemma 6.1 as stated in the note (for any number of colours),
-Lemma 6.2 in general position and the example in `SG(12,4)` of Section 7 (see "Lemmas 6.1 and 6.2 in general, and
-the example in `SG(12,4)`" below). The files of versions 1–3 are unchanged, except the root module `SGCrit.lean`
-and the axiom check, which now also cover the new modules. Version 3 added Section 6 of the note (Theorem 1.3 and
-Lemmas 6.1 and 6.2), and version 2 Section 5 (Theorem 1.2 and Lemma 5.1).
+Version 5 of this record adds Section 7 and the first sentence of Theorem 1.4 of version 4 of the note (see "The
+contraction lemma and Theorem 1.4" below). Version 4 derived the two named inputs of versions 1–3 from the Borsuk
+graph bound and added Lemma 6.1 as stated in the note (for any number of colours), Lemma 6.2 in general position and
+the example in `SG(12,4)`; version 3 added Section 6 of the note (Theorem 1.3 and Lemmas 6.1 and 6.2), and version 2
+Section 5 (Theorem 1.2 and Lemma 5.1). The Lean files of version 4 are unchanged in version 5, except the root module
+`SGCrit.lean`, the axiom check, and the documentation strings of `SGCrit/Spec4.lean`, `SGCrit/Spec5.lean` and
+`SGCrit/Example124.lean` (which now refer to version 4 of the note).
 
 License: Apache-2.0 (see `LICENSE`).
 
@@ -136,7 +141,7 @@ as a separate declaration. For the example it is `example124_critical`.
   elements, then `SG(2k+4,k) − VW` has a proper colouring with `5` colours, and `VW` is critical. The sizes of the
   components are written with `fwd`: the component from `a + 2` to `b − 1` has `fwd (a+1) b − 1` elements, and the
   one from `b + 2` to `a − 1` has `fwd (b+1) a − 1`.
-- **The example in `SG(12,4)` of Section 7**: `SGCrit.example124 : SGCrit.stmt_example124`, with no named input,
+- **The example in `SG(12,4)` of Section 9**: `SGCrit.example124 : SGCrit.stmt_example124`, with no named input,
   and `SGCrit.example124_critical : SGCrit.stmt_example124_critical`, under the Borsuk graph bound. For
   `V = {1,3,7,9}` and `W = {2,4,8,10}`: `VW` is interlacing, neither end is regular, and `D = {5,6,11,12}`; the only
   special edge other than `{V, W}` is `{X, Y}` with `X = {1,3,8,10}` and `Y = {2,4,7,9}`; for each end `Z` and each
@@ -144,12 +149,57 @@ as a separate declaration. For the example it is `example124_critical`.
   note); and `SG(12,4) − VW` has a proper colouring with `5` colours, by Lemma 6.2 with `a = 5`, so that `VW` is
   critical. The conclusion that the note draws from these vertices is not formalised.
 
+### The contraction lemma and Theorem 1.4 (version 5)
+
+The statements are in `SGCrit/SpecC.lean` (Lemma 7.1) and `SGCrit/SpecD.lean` (Corollary 7.3 and Theorem 1.4).
+
+- **Lemma 7.1 (contraction lemma)**: `SGCrit.lemmaC : SGCrit.stmt_lemmaC`, with no named input. Let `k ≥ 2`,
+  `n ≥ 2k + 1`, and let `VW` be an edge of `SG(n,k)` with `x, x + 2 ∈ V` and `x + 1 ∈ W`. With `C_{n-2}` the cycle
+  `C_n` without `x, x + 1` (relabelled by `i ↦ x + 2 + i`), `V' = V ∖ {x}` and `W' = W ∖ {x + 1}`: `V'W'` is an edge
+  of `SG(n-2,k-1)`, there is a homomorphism `φ : SG(n,k) → SG(n-2,k-1)` with `φ(A) ⊆ A` under which `VW` is the only
+  edge mapped onto `V'W'`, and every proper colouring of `SG(n-2,k-1) − V'W'` gives one of `SG(n,k) − VW` with the
+  same number of colours. `SGCrit.lemmaC_critical` (under `premise_LS n k`) and `SGCrit.lemmaC_BU` (under the Borsuk
+  graph bound) give the criticality statement of the lemma.
+- **Corollary 7.3 (level form)**, colouring form for edges, with no named input: `SGCrit.cor73 : SGCrit.stmt_cor73`.
+  For `d ≥ 1` and `K ≥ 2`: if `SG(2K+d,K) − VW` has a proper colouring with `d + 1` colours for every interlacing edge
+  `VW`, and so has `SG(2k+d,k) − VW` for every `k > K` and every interlacing edge `VW` all of whose components (of
+  `C_n[V ∪ W]`) have at most two elements, then so has `SG(2k+d,k) − VW` for every `k ≥ K` and every interlacing edge.
+  (The note states it for shapes; an edge is critical exactly when such a colouring exists, by the lower bound of
+  Lovász and Schrijver.) Corollary 7.2 is used inside its proof (contracting a component with at least three
+  elements keeps the edge interlacing, `SGCrit.interlacing_pre`).
+- **Theorem 1.4, first sentence, colouring part (with no named input)**: `SGCrit.thm14_colouring_567`, that is
+  `SGCrit.stmt_thm14_colouring d` for `d = 5, 6, 7` (`thm14_colouring_5`, `_6`, `_7`). For every `k > ⌊d/2⌋` and
+  every interlacing edge `VW` of `SG(2k+d,k)`, the graph `SG(2k+d,k) − VW` has a proper colouring with `d + 1`
+  colours.
+- **Theorem 1.4, first sentence**: `SGCrit.thm14_BU_567`, that is `SGCrit.stmt_thm14_BU d` for `d = 5, 6, 7`, with
+  the Borsuk graph bound as the only named input: for every `k > ⌊d/2⌋`, an edge of `SG(2k+d,k)` is critical if and
+  only if it is interlacing. The "only if" direction is [ST20, Theorem 20] (`SGCrit.ST20_BU`), as in the note.
+
+The finite checks of Theorem 1.4 follow Corollary 7.3 with `K = ⌊d/2⌋ + 1` (`K = 3` for `d = 5`, `K = 4` for
+`d = 6, 7`), but are organised differently from Section 8 of the note. At the level `k = K` the Lean proof checks a
+colouring for every interlacing edge with `0 ∈ V` (`d = 5`: 252 edges) or for one edge in each rotation class of
+these edges (`d = 6`: 217 classes; `d = 7`: 429), instead of colouring a few shapes and covering the others by
+Corollary 7.2 from lower levels. For `K < k < d` it checks the interlacing edges all of whose components have at most
+two elements in the same way (`d = 5`, `k = 4`: 24 edges; `d = 6`, `k = 5`: 35 edges; `d = 7`, `k = 5, 6`: 23 and 4
+rotation classes; for `d = 5`, `k = 5` these edges have a regular end). At `k = d` such edges have a regular end
+(`SGCrit.isRegular_of_noThree_eq`), so Theorem 1.1 applies, and for `k > d` there are none. Each certificate is a
+list of colours of all vertices (in the order of a generator of the vertices whose completeness is proved,
+`SGCrit.vertsComplete_cycSets`) with an anchor position for each colour: two vertices of the same colour that contain
+its anchor intersect, and every other pair of vertices of the same colour is checked. The kernel checks every
+certificate (`decide +kernel`, which adds no axiom), and checks that every interlacing edge with `0 ∈ V` (with the
+condition on the components where it applies) is covered, up to rotation. The colourings for `d = 7` and five for
+`d = 6` were obtained from the colourings in the ancillary files of the note by rotations and reflections of the
+cycle, one for `d = 6` by the map of Lemma 7.1, and the others by a search written for this record; the kernel checks
+all of them.
+
 `#print axioms` for `colouring`, `critical`, `critical_of_SchrijverBound`, `Edge.key` (Lemma 3.1),
 `Edge.colour_proper`, `Example.example_2_2`, `colouring5`, `thm12`, `lemma51`, `lemma51_critical`,
 `basic_colouring`, `Norm5.colorable`, `colouring6`, `thm13`, `lemma61`, `lemma62`, `Norm6.colorable`, `gale_stmt`,
 `schrijver_BU`, `ST20_strong_BU`, `ST20_chromatic_BU`, `ST20_BU`, `critical_BU`, `thm12_BU`, `thm13_BU`,
-`lemma61_gen`, `lemma61_gen_critical`, `lemma62_general`, `lemma62_general_critical`, `example124` and
-`example124_critical` reports
+`lemma61_gen`, `lemma61_gen_critical`, `lemma62_general`, `lemma62_general_critical`, `example124`,
+`example124_critical`, `lemmaC`, `lemmaC_critical`, `lemmaC_BU`, `cor73`, `thm14_BU_of_colouring`, `d5_colouring`,
+`d5_critical_iff`, `d6_colouring`, `d7_colouring`, `thm14_colouring_5`, `_6`, `_7`, `thm14_BU_5`, `_6`, `_7`,
+`thm14_colouring_567` and `thm14_BU_567` reports
 `[propext, Classical.choice, Quot.sound]` (`AxiomsCheck/SGCritAxioms.lean`).
 
 ## How the proof follows the note
@@ -262,30 +312,29 @@ Lemmas 6.1 and 6.2 in general, and the example (new in version 4):
 Not formalised: Remark 4.1 (at the end of Section 4); the remark after the proof
 of Theorem 1.3 (the case `k = 2`, by [ST20, Theorem 26]); [ST20, Proposition 13], the Borsuk–Ulam theorem in the
 form of the named input `BorsukGraphBound`; [ST20, Lemmas 14 and 16 and Propositions 15 and 17] as separate
-statements (they are weaker forms of Lemma 18 and Proposition 19); in Section 7, the discussion of the basic
+statements (they are weaker forms of Lemma 18 and Proposition 19); in Section 9, the discussion of the basic
 colouring by maxima, and, in the paragraph "Interlacing edges", the status of Conjecture 1 of Simonyi and Tardos,
 the conclusion drawn from the vertices `U` (that neither `X` nor `Y` can be recoloured, so that no basic colouring
 works for this edge), the remark on the second hypothesis of Lemma 5.1, and the vertices `S*` and `U_a`; and the
-computations reported in the abstract and in Section 7 (the `SG(18,6)` example, the checks for `n ≤ 27`, the SAT
-runs, and the colouring of `SG(12,4) − VW` found by a SAT solver). None of these is used in the proofs of the
-colouring parts.
+computations reported in the abstract and in Section 9 (the `SG(18,6)` example, the checks for `n ≤ 27`, the SAT
+runs, and the colouring of `SG(12,4) − VW` found by a SAT solver); Corollary 7.4 (the reformulation of Conjecture 1
+of Simonyi and Tardos) and Conjecture 9.1; and the second sentence of Theorem 1.4 (for `k = ⌊d/2⌋` some interlacing
+edge of `SG(2k+d,k)` is not critical): for `d = 5` the note cites [ST20, Theorem 26], and for `d = 6, 7` it rests on
+unsatisfiable SAT instances whose LRAT proofs were checked with `lrat-check` outside Lean (ancillary files of the
+note). None of these is used in the proofs of the colouring parts.
 
 ## Building
 
 Lean `v4.35.0` (`lean/lean-toolchain`) and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`.
-The recorded build did not use `lake`: it compiled each file directly with `lean`, in the dependency order of
-`lean/BUILD_ORDER.txt`, against a prebuilt Mathlib at that commit, with no errors and no warnings (compiler
-output in `build_final/`). `lean/lakefile.toml` is provided for convenience (`lake exe cache get && lake build`).
-The waves (groups of files compiled in parallel, each file importing only files of earlier waves) were:
-
-```
-SGCrit/Spec + SGCrit/GaleSign, SGCrit/Basic + SGCrit/Spec2, SGCrit/Structure + SGCrit/Spec3,
-SGCrit/Count + SGCrit/Spec4, SGCrit/Key + SGCrit/Spec5, SGCrit/Special, SGCrit/Colouring + SGCrit/Example,
-SGCrit/Main, SGCrit/Lemma51, SGCrit/Arc + SGCrit/Lemma61, SGCrit/Five + SGCrit/GaleComb + SGCrit/Lemma61Gen,
-SGCrit/Arc6 + SGCrit/Gale, SGCrit/Six + SGCrit/Lemma62 + SGCrit/BorsukHom, SGCrit/SixTools + SGCrit/Lemma62Gen,
-SGCrit/SixA, SGCrit/SixB, SGCrit/SixC, SGCrit/SixD, SGCrit/SixE, SGCrit/FromBU, SGCrit/Example124, SGCrit,
-AxiomsCheck/SGCritAxioms
-```
+The recorded build did not use `lake`: it compiled each of the 180 Lean files directly with `lean`, in the
+dependency order of `lean/BUILD_ORDER.txt` (waves of files compiled in parallel, each file importing only files of
+earlier waves), from an empty object directory and against a prebuilt Mathlib at that commit, with no errors and no
+warnings; the only compiler output is that of the axiom check (compiler output in `build_final/`). The build ran in
+two consecutive parts that continued the same object directory (waves 1–40 and the rest). The finite checks
+of Theorem 1.4 run in the kernel, so the data modules take from a few seconds to about two minutes each, and up to
+about 15 GB of memory. Five declarations of `SGCrit/SixC.lean` and `SGCrit/SixD.lean` (Theorem 1.3, unchanged since
+version 3 of this record) raise the elaboration limit with `set_option maxHeartbeats`; no other `set_option` occurs.
+`lean/lakefile.toml` is provided for convenience (`lake exe cache get && lake build`).
 
 ## Review
 
@@ -295,7 +344,14 @@ in the same way (`audits/AUDIT_2.md`, with the response `audits/AUDIT_2_RESPONSE
 (`audits/AUDIT_3.md`, with the response `audits/AUDIT_3_RESPONSE.md`). The new modules of version 4 were reviewed in
 two parts: the named inputs from the Borsuk graph bound (`audits/AUDIT_4A.md`, with the response
 `audits/AUDIT_4A_RESPONSE.md`), and Lemmas 6.1 and 6.2 in general with the example in `SG(12,4)` (`audits/AUDIT_4B.md`,
-with the response `audits/AUDIT_4B_RESPONSE.md`).
+with the response `audits/AUDIT_4B_RESPONSE.md`). The contraction lemma was reviewed against the author's draft of it (written
+before version 4 of the note and called "the contract" in that review; there the lemma is called Lemma C') in
+`audits/AUDIT_5A.md`, with
+the response `audits/AUDIT_5A_RESPONSE.md`. The statements of Corollary 7.3 and Theorem 1.4 and the proofs for
+`d = 5, 6` were reviewed in `audits/AUDIT_5B.md` (response `audits/AUDIT_5B_RESPONSE.md`), and the proof for `d = 7`
+together with the fixes of the first review in `audits/AUDIT_5C.md` (response `audits/AUDIT_5C_RESPONSE.md`). The
+audit reports of version 5 refer to the Lean tree, the build records and the working log of the record by neutral
+descriptions; their findings and verdicts are unchanged.
 
 ## Acknowledgement
 

@@ -1,13 +1,14 @@
 import SGCrit.Spec4
 
 /-!
-# Statements of version 4 of this Lean record, second part (the note is unchanged, version 3)
+# Statements added in version 4 of this Lean record, second part (which accompanied version 3 of the note)
 
 * `Lemma61Hyp`, `stmt_lemma61_gen`, `stmt_lemma61_gen_critical`: Lemma 6.1 as stated in the note, for any number of
-  colours (version 3 has the case of at most two colours, `stmt_lemma61`).
-* `stmt_lemma62_general`, `stmt_lemma62_general_critical`: Lemma 6.2 in general position (version 3 has it after the
-  rotation that puts the run `{a, a+1}` at `{0, 1}`, `stmt_lemma62`).
-* `stmt_example124`, `stmt_example124_critical`: the example in `SG(12,4)` of Section 7 ("Interlacing edges").
+  colours (record version 3 has the case of at most two colours, `stmt_lemma61`).
+* `stmt_lemma62_general`, `stmt_lemma62_general_critical`: Lemma 6.2 in general position (record version 3 has it
+  after the rotation that puts the run `{a, a+1}` at `{0, 1}`, `stmt_lemma62`).
+* `stmt_example124`, `stmt_example124_critical`: the example in `SG(12,4)` of Section 9 of the note, version 4
+  ("Interlacing edges"; Section 7 of version 3).
 -/
 
 namespace SGCrit
@@ -84,7 +85,8 @@ def ex124Y : Finset (Fin 12) := {1, 3, 6, 8}
 /-- The set `D = {5,6,11,12}` of the example (in Lean `{4,5,10,11}`). -/
 def ex124D : Finset (Fin 12) := {4, 5, 10, 11}
 
-/-- The example in `SG(12,4)` of Section 7 ("Interlacing edges"), with no named input: `VW` is an interlacing edge,
+/-- The example in `SG(12,4)` of Section 9 of the note, version 4 ("Interlacing edges"; Section 7 of version 3),
+with no named input: `VW` is an interlacing edge,
 neither end is regular, and `D = {5,6,11,12}`; the only special edge other than `{V, W}` is `{X, Y}`; for each end
 `Z ∈ {X, Y}` and each `c ∈ D` some vertex `U` disjoint from `Z` has `U ∩ D = {c}` (from which the note concludes,
 without a Lean proof here, that neither `X` nor `Y` can be recoloured in a colouring that gives every vertex meeting

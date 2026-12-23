@@ -2,8 +2,7 @@ import SGCrit.Spec3
 import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
-# Statements of version 4 of this Lean record (the note is unchanged, version 3): the named inputs from the
-# Borsuk graph bound
+# Statements added in record version 4 (with version 3 of the note): named inputs from the Borsuk graph bound
 
 Simonyi and Tardos [ST20, Section 4.1] derive both results that versions 1–3 take as named inputs from one
 classical theorem, an equivalent form of the Borsuk–Ulam theorem ([ST20, Proposition 13]; Lovász):

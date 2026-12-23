@@ -2,7 +2,7 @@ import SGCrit.Lemma62Gen
 import SGCrit.FromBU
 
 /-!
-# The example in `SG(12,4)` of Section 7
+# The example in `SG(12,4)` of Section 9 of the note, version 4 (Section 7 of version 3)
 
 `example124 : stmt_example124` and `example124_critical : stmt_example124_critical`. The finite facts are checked by
 kernel computation (`decide +kernel`); the vertices `U` of the blocking claim are those listed in the note; the
@@ -41,7 +41,7 @@ theorem example124_int : Interlacing ex124V.1 ex124W.1 := by
   exact ⟨interlacing_of_alt (k := 4) ex124seq ha 0 (by norm_num) _ _ hX hY,
     interlacing_of_alt (k := 4) ex124seq ha 1 (by norm_num) _ _ hY' hX'⟩
 
-/-- The example in `SG(12,4)` of Section 7, with no named input. -/
+/-- The example in `SG(12,4)` of Section 9 of the note, version 4, with no named input. -/
 theorem example124 : stmt_example124 := by
   refine ⟨example124_adj, example124_int, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · unfold IsRegular
