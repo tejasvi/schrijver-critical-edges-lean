@@ -1,16 +1,25 @@
 # SGCrit — Lean 4 check of "Edges at regular vertices of Schrijver graphs are critical"
 
 A Lean 4 / Mathlib formalization of Theorems 1.1, 1.2 and 1.3 of the note below, with their proofs through Lemmas 3.1,
-5.1, 6.1 (in the case of at most two colours, the case that the proof of Theorem 1.3 uses) and 6.2, and a check of
-Example 2.2. The results that the note cites from the literature enter as named inputs.
+5.1, 6.1 and 6.2, of Lemmas 6.1 and 6.2 in the generality of the note, and a check of Example 2.2 and of the example
+in `SG(12,4)` of Section 7. The two results from the literature that these proofs use, the lower bound of Lovász and
+Schrijver and Theorem 20 of Simonyi and Tardos, are derived here from a single named input: an equivalent form of the
+Borsuk–Ulam theorem for Borsuk graphs (Lovász 1983; Proposition 13 of Simonyi and Tardos), following their Section
+4.1. (The
+note also cites Proposition 21 of Simonyi and Tardos, which the Lean proofs replace by a direct check of the basic
+colouring.)
 
 > Tejasvi Singh Tomar, *Edges at regular vertices of Schrijver graphs are critical* (2026), version 3. Zenodo `10.5281/zenodo.25554282` (concept DOI, all versions: `10.5281/zenodo.25524986`).
 
 Theorem, lemma and example numbers refer to that version of the note. The Lean statements were compared with the
 version whose `main.tex` has sha256 `be3afb131986a3a2e08c76cb11b26c86a4bbe357c69c785b566fe30f27f6d30c`.
 
-Version 3 of this record adds Section 6 of the note (Theorem 1.3 and Lemmas 6.1 and 6.2). The files of versions 1
-and 2 are unchanged, except the root module `SGCrit.lean` and the axiom check, which now also cover the new modules.
+Version 4 of this record derives the two named inputs of versions 1–3 from the Borsuk graph bound (see "The named
+inputs from the Borsuk graph bound" below), and adds Lemma 6.1 as stated in the note (for any number of colours),
+Lemma 6.2 in general position and the example in `SG(12,4)` of Section 7 (see "Lemmas 6.1 and 6.2 in general, and
+the example in `SG(12,4)`" below). The files of versions 1–3 are unchanged, except the root module `SGCrit.lean`
+and the axiom check, which now also cover the new modules. Version 3 added Section 6 of the note (Theorem 1.3 and
+Lemmas 6.1 and 6.2), and version 2 Section 5 (Theorem 1.2 and Lemma 5.1).
 
 License: Apache-2.0 (see `LICENSE`).
 
@@ -66,16 +75,81 @@ of Section 5, are in `SGCrit/Spec2.lean`; the statements of Section 6 are in `SG
 - **Example 2.2**: `SGCrit.Example.example_2_2`. In `SG(9,3)` with `V = {1,4,7}` and `W = {2,6,9}`, the special
   edge `{X, Y}` with `X = {1,4,6}`, `Y = {2,7,9}` has `c_e = 5` of type B and `Z_e = Y`.
 
-The named inputs are not proved here. `premise_LS n k` is the lower bound of Lovász (1978) for Kneser graphs, shown
-by Schrijver (1978) to hold for `SG(n,k)`; its proof is topological and is not part of Mathlib.
+The statements above take two named inputs. `premise_LS n k` is the lower bound of Lovász (1978) for Kneser graphs,
+shown by Schrijver (1978) to hold for `SG(n,k)`; its proof is topological and is not part of Mathlib.
 `premise_ST20 n k` is Theorem 20 of Simonyi and Tardos (*On 4-chromatic Schrijver graphs: their structure,
 non-3-colorability, and critical edges*, Acta Math. Hungar. 161 (2020); results are numbered as in
 arXiv:1912.03724v1, as in the note) for `SG(n,k)`: an edge of `SG(n,k)` that is not interlacing is not critical;
-it is used only for the "only if" directions of Theorems 1.2 and 1.3. The colouring parts have no named input.
+it is used only for the "only if" directions of Theorems 1.2 and 1.3. The colouring parts have no named input. Both
+named inputs are proved below from the Borsuk graph bound, which is then the only named input of Theorems 1.1–1.3.
+
+### The named inputs from the Borsuk graph bound (version 4)
+
+The statements are in `SGCrit/Spec4.lean`.
+
+- **The named input of version 4**: `SGCrit.BorsukGraphBound`. For `d ≥ 0` and `ε > 0`, the Borsuk graph `B(d, ε)`
+  has as vertices the points of the unit sphere `S^d` of `ℝ^{d+1}`, two distinct points `x, y` being adjacent when
+  `‖x + y‖ < ε` (`SGCrit.borsukGraph`; the Borsuk graphs are due to Erdős and Hajnal). Definition 7 of Simonyi and
+  Tardos has no distinctness condition; this changes nothing for `ε ≤ 2` and only removes the loops that the literal
+  definition has for `ε > 2`. The named input says that `B(d, ε)` has no proper colouring with `d + 1` colours. This
+  is Proposition 13 of Simonyi and Tardos, an equivalent form of the Borsuk–Ulam theorem (L. Lovász, *Self-dual
+  polytopes and the chromatic number of distance graphs on the sphere*, Acta Sci. Math. (Szeged) 45 (1983),
+  317–323). It is not proved here.
+- **[ST20, Lemma 18]** (the strong form of Gale's lemma that the proof of Lemma 3.5.1 in Matoušek's book shows), with
+  no named input: `SGCrit.gale_stmt : SGCrit.stmt_gale`. For `k ≥ 1` there are points `x_0, …, x_{d+2k−1}` of `S^d`
+  such that for every `x ∈ S^d` some interlacing edge `VW` of `SG(d+2k, k)` has `⟪x, x_i⟫ > 0` for all `i ∈ V` and
+  `⟪−x, x_j⟫ > 0` for all `j ∈ W`. This holds for every `d ≥ 0` (Lemma 18 is stated for `d > 0`; the case `d = 0`
+  is used by Proposition 19 when `n = 2k`).
+- **Schrijver's theorem**: `SGCrit.schrijver_BU : SGCrit.stmt_schrijver`. The Borsuk graph bound implies
+  `SchrijverBound`, that is, `premise_LS n k` for all `n ≥ 2k ≥ 2` ([ST20, Proposition 17]; obtained here from the
+  homomorphism of Proposition 19, since the graph of Proposition 19 is a subgraph of `SG(n,k)`).
+- **[ST20, Theorem 20]**: `SGCrit.ST20_strong_BU : SGCrit.stmt_ST20_strong`,
+  `SGCrit.ST20_chromatic_BU : SGCrit.stmt_ST20_chromatic` and `SGCrit.ST20_BU : SGCrit.stmt_ST20`. Under the Borsuk
+  graph bound, for `n ≥ 2k ≥ 2` and every vertex `V₀` of `SG(n,k)`, deleting all non-interlacing edges at `V₀`
+  leaves a graph with no proper colouring with `n − 2k + 1` colours ([ST20, Proposition 19]), so its chromatic number
+  is still `n − 2k + 2`; and `premise_ST20 n k` holds for all `n` and `k`.
+- **Theorems 1.1, 1.2 and 1.3 with the Borsuk graph bound as their only named input**:
+  `SGCrit.critical_BU : SGCrit.stmt_critical_BU`, `SGCrit.thm12_BU : SGCrit.stmt_thm12_BU` and
+  `SGCrit.thm13_BU : SGCrit.stmt_thm13_BU`.
+
+### Lemmas 6.1 and 6.2 in general, and the example in `SG(12,4)` (version 4)
+
+The statements are in `SGCrit/Spec5.lean`. Combined with `schrijver_BU` (an edge of `SG(n,k)` forces `n ≥ 2k ≥ 2`),
+the criticality forms of the two lemmas also follow from the Borsuk graph bound alone; this combination is not stated
+as a separate declaration. For the example it is `example124_critical`.
+
+- **Lemma 6.1 as stated in the note**, for any number of colours: `SGCrit.lemma61_gen : SGCrit.stmt_lemma61_gen`
+  (colouring part, with no named input) and `SGCrit.lemma61_gen_critical : SGCrit.stmt_lemma61_gen_critical`
+  (criticality, under `premise_LS n k`). The hypotheses are `SGCrit.Lemma61Hyp`: the special edges
+  `e_i = {Z_i, Y_i}` other than `{V, W}` receive colours `c_i ∉ V ∪ W` with `c_i − 1, c_i + 1 ∈ Y_i`, and for every
+  set `T` of at least two distinct colours and every choice of indices `i(c)` with `c_{i(c)} = c` (`c ∈ T`), the set
+  `(⋂_{c ∈ T} Y_{i(c)}) ∖ N(T)` has fewer than `k − |T|` elements, where `N(T) = {c − 1, c + 1 : c ∈ T}`. As in
+  `stmt_lemma61`, the `e_i` are listed as distinct special edges (`Z_i = Z_j` or `Z_i = Y_j` forces `i = j`) such
+  that every special edge is `{V, W}` or some `e_i`; the `e_i` may include `{V, W}`, which slightly generalises the
+  lemma.
+- **Lemma 6.2 in general position**: `SGCrit.lemma62_general : SGCrit.stmt_lemma62_general` (colouring part, with
+  no named input) and `SGCrit.lemma62_general_critical : SGCrit.stmt_lemma62_general_critical` (criticality, under
+  `premise_LS (2k+4) k`): if `VW` is an interlacing edge of `SG(2k+4,k)`, `D = {a, a+1, b, b+1}` with
+  `fwd (a+1) b ≥ 2` (with the bound on the component ending at `a − 1`, this says that `{a, a+1}` and `{b, b+1}` are
+  two separate runs; it excludes `b = a + 2`), both components of `C_n[V ∪ W]` have even size, and the component
+  ending at `a − 1` has at least four
+  elements, then `SG(2k+4,k) − VW` has a proper colouring with `5` colours, and `VW` is critical. The sizes of the
+  components are written with `fwd`: the component from `a + 2` to `b − 1` has `fwd (a+1) b − 1` elements, and the
+  one from `b + 2` to `a − 1` has `fwd (b+1) a − 1`.
+- **The example in `SG(12,4)` of Section 7**: `SGCrit.example124 : SGCrit.stmt_example124`, with no named input,
+  and `SGCrit.example124_critical : SGCrit.stmt_example124_critical`, under the Borsuk graph bound. For
+  `V = {1,3,7,9}` and `W = {2,4,8,10}`: `VW` is interlacing, neither end is regular, and `D = {5,6,11,12}`; the only
+  special edge other than `{V, W}` is `{X, Y}` with `X = {1,3,8,10}` and `Y = {2,4,7,9}`; for each end `Z` and each
+  `c ∈ D` some vertex `U` disjoint from `Z` has `U ∩ D = {c}` (the proof uses the eight vertices listed in the
+  note); and `SG(12,4) − VW` has a proper colouring with `5` colours, by Lemma 6.2 with `a = 5`, so that `VW` is
+  critical. The conclusion that the note draws from these vertices is not formalised.
 
 `#print axioms` for `colouring`, `critical`, `critical_of_SchrijverBound`, `Edge.key` (Lemma 3.1),
 `Edge.colour_proper`, `Example.example_2_2`, `colouring5`, `thm12`, `lemma51`, `lemma51_critical`,
-`basic_colouring`, `Norm5.colorable`, `colouring6`, `thm13`, `lemma61`, `lemma62` and `Norm6.colorable` reports
+`basic_colouring`, `Norm5.colorable`, `colouring6`, `thm13`, `lemma61`, `lemma62`, `Norm6.colorable`, `gale_stmt`,
+`schrijver_BU`, `ST20_strong_BU`, `ST20_chromatic_BU`, `ST20_BU`, `critical_BU`, `thm12_BU`, `thm13_BU`,
+`lemma61_gen`, `lemma61_gen_critical`, `lemma62_general`, `lemma62_general_critical`, `example124` and
+`example124_critical` reports
 `[propext, Classical.choice, Quot.sound]` (`AxiomsCheck/SGCritAxioms.lean`).
 
 ## How the proof follows the note
@@ -146,11 +220,55 @@ Theorem 1.3 and Lemmas 6.1 and 6.2 (new in version 3):
   note's `{v}` and `{w}`, and Lemma 6.1 applies with the three special edges obtained by flipping the even
   components `Q`, `Q'` and both, as in the note; if not, `V` is regular and Theorem 1.1 applies.
 
-Not formalised: Remark 4.1 (at the end of Section 4); Lemma 6.1 with more than two colours, and Lemma 6.2 in general
-position (it is formalised after a rotation), neither of which is needed for Theorem 1.3; the remark after the proof
-of Theorem 1.3 (the case `k = 2`, by [ST20, Theorem 26]); [ST20, Theorem 20] (the named input `premise_ST20`); and
-the computations reported in the abstract and in Section 7 (the `SG(18,6)` and `SG(12,4)` examples, the checks for
-`n ≤ 27`, and the SAT runs). None of these is used in the proofs of the colouring parts.
+The named inputs from the Borsuk graph bound (new in version 4), following [ST20, Section 4.1]:
+
+- `SGCrit/Gale.lean`, with `SGCrit/GaleSign.lean` and `SGCrit/GaleComb.lean`: [ST20, Lemma 18] for the points
+  `x_i = (−1)^i γ(i)/‖γ(i)‖` (`i = 0, …, d + 2k − 1`) on the moment curve `γ(t) = (1, t, …, t^d)`: points on the
+  moment curve with alternating signs, as in the proof of Gale's lemma that Simonyi and Tardos cite (J. Matoušek,
+  *Using the Borsuk–Ulam theorem*, Universitext, Springer, 2003, Lemma 3.5.1, where the proof is attributed to an
+  observation of Ziegler). For `x ≠ 0`, `p(t) = ⟪x, γ(t)⟫` is a nonzero polynomial of degree
+  at most `d`, and `⟪x, x_i⟫` has the sign of `(−1)^i p(i)`. Away from its roots, `p` has the sign of a constant
+  times `(−1)^{N(t)}`, where `N(t)` is the number of roots greater than `t`, counted with multiplicity. Call a
+  position `i` with `p(i) ≠ 0` a break if the previous such position has the same sign of `(−1)^i p(i)`. The
+  quantity `N(i) + Z(i)`, with `Z(i)` the number of positions below `i` where `p` vanishes, never increases along
+  the positions where `p` does not vanish, drops at every break, and lies between the number `z` of positions where
+  `p` vanishes and the number `R ≤ d` of roots. So there are at most `R − z` breaks, and at least
+  `(d + 2k − z) − (R − z) ≥ 2k` positions remain whose signs alternate. Their first `2k` give the interlacing edge:
+  `V` consists of the positions with `⟪x, x_i⟫ > 0`, `W` of the others.
+- `SGCrit/BorsukHom.lean`: by compactness of `S^d`, Gale's lemma holds with a uniform margin `η > 0`
+  (`SGCrit.uniform_gale`). The map of [ST20, Proposition 19] (`SGCrit.exists_hom`) sends `x ∈ S^d` to a vertex `V`
+  with `⟪x, x_i⟫ > η/2` for all `i ∈ V`, preferring
+  vertices other than `V₀` that are not non-interlacing neighbours of `V₀`, then vertices other than `V₀`, then
+  `V₀`. It is a homomorphism from `B(d, η/2)` to `SG(d+2k, k)` with the non-interlacing edges at `V₀` deleted. Since
+  this graph is a subgraph of `SG(d+2k, k)`, the same map gives [ST20, Proposition 17].
+- `SGCrit/FromBU.lean`: the named inputs and Theorems 1.1–1.3. For `premise_ST20` and `stmt_ST20_chromatic` it also
+  uses the colouring
+  `U ↦ min(min U, n − 2k + 1)` of `SG(n,k)` with `n − 2k + 2` colours, so that deleting a non-interlacing edge
+  keeps the chromatic number at `n − 2k + 2`.
+
+Lemmas 6.1 and 6.2 in general, and the example (new in version 4):
+
+- `SGCrit/Lemma61Gen.lean`: the colouring of `SGCrit/Lemma61.lean`; only the existence of a colour that is not
+  blocked is proved anew. If every element of `T = U ∩ D` is blocked, choose for each `c ∈ T` an index `i(c)` with
+  `c_{i(c)} = c` and `U` disjoint from `Z_{i(c)}`. If `|T| = 1` the argument of Lemma 5.1 applies; if `|T| ≥ 2`, the
+  `k − |T|` elements of `U ∖ T` lie in `(⋂_{c ∈ T} Y_{i(c)}) ∖ N(T)`, contrary to the hypothesis.
+- `SGCrit/Lemma62Gen.lean`: the rotation by `n − a` moves `{a, a+1}` to `{0, 1}`; it preserves interlacing and the
+  distances `fwd`, and colourings pull back along it, so the rotated form `lemma62` applies. (Not to be confused with
+  `SGCrit.lemma62_gen` of `SGCrit/Lemma62.lean`, the rotated form with `n = 2k + 4` as a hypothesis.)
+- `SGCrit/Example124.lean`: the finite facts by kernel computation (`decide +kernel`), with the vertices `U` listed
+  in the note; for the special edges, an end determines the other one, so it suffices to check the `70` subsets of
+  size `4` of `V ∪ W`.
+
+Not formalised: Remark 4.1 (at the end of Section 4); the remark after the proof
+of Theorem 1.3 (the case `k = 2`, by [ST20, Theorem 26]); [ST20, Proposition 13], the Borsuk–Ulam theorem in the
+form of the named input `BorsukGraphBound`; [ST20, Lemmas 14 and 16 and Propositions 15 and 17] as separate
+statements (they are weaker forms of Lemma 18 and Proposition 19); in Section 7, the discussion of the basic
+colouring by maxima, and, in the paragraph "Interlacing edges", the status of Conjecture 1 of Simonyi and Tardos,
+the conclusion drawn from the vertices `U` (that neither `X` nor `Y` can be recoloured, so that no basic colouring
+works for this edge), the remark on the second hypothesis of Lemma 5.1, and the vertices `S*` and `U_a`; and the
+computations reported in the abstract and in Section 7 (the `SG(18,6)` example, the checks for `n ≤ 27`, the SAT
+runs, and the colouring of `SG(12,4) − VW` found by a SAT solver). None of these is used in the proofs of the
+colouring parts.
 
 ## Building
 
@@ -161,10 +279,12 @@ output in `build_final/`). `lean/lakefile.toml` is provided for convenience (`la
 The waves (groups of files compiled in parallel, each file importing only files of earlier waves) were:
 
 ```
-SGCrit/Spec, SGCrit/Basic + SGCrit/Spec2, SGCrit/Structure + SGCrit/Spec3, SGCrit/Count, SGCrit/Key, SGCrit/Special,
-SGCrit/Colouring + SGCrit/Example, SGCrit/Main, SGCrit/Lemma51, SGCrit/Arc + SGCrit/Lemma61, SGCrit/Five,
-SGCrit/Arc6, SGCrit/Six + SGCrit/Lemma62, SGCrit/SixTools, SGCrit/SixA, SGCrit/SixB, SGCrit/SixC, SGCrit/SixD,
-SGCrit/SixE, SGCrit, AxiomsCheck/SGCritAxioms
+SGCrit/Spec + SGCrit/GaleSign, SGCrit/Basic + SGCrit/Spec2, SGCrit/Structure + SGCrit/Spec3,
+SGCrit/Count + SGCrit/Spec4, SGCrit/Key + SGCrit/Spec5, SGCrit/Special, SGCrit/Colouring + SGCrit/Example,
+SGCrit/Main, SGCrit/Lemma51, SGCrit/Arc + SGCrit/Lemma61, SGCrit/Five + SGCrit/GaleComb + SGCrit/Lemma61Gen,
+SGCrit/Arc6 + SGCrit/Gale, SGCrit/Six + SGCrit/Lemma62 + SGCrit/BorsukHom, SGCrit/SixTools + SGCrit/Lemma62Gen,
+SGCrit/SixA, SGCrit/SixB, SGCrit/SixC, SGCrit/SixD, SGCrit/SixE, SGCrit/FromBU, SGCrit/Example124, SGCrit,
+AxiomsCheck/SGCritAxioms
 ```
 
 ## Review
@@ -172,7 +292,10 @@ SGCrit/SixE, SGCrit, AxiomsCheck/SGCritAxioms
 The statements and proofs of version 1 were reviewed by an independent auditor that did not write the code
 (`audits/AUDIT_1.md`, with the response `audits/AUDIT_1_RESPONSE.md`). The new modules of version 2 were reviewed
 in the same way (`audits/AUDIT_2.md`, with the response `audits/AUDIT_2_RESPONSE.md`), and so were those of version 3
-(`audits/AUDIT_3.md`, with the response `audits/AUDIT_3_RESPONSE.md`).
+(`audits/AUDIT_3.md`, with the response `audits/AUDIT_3_RESPONSE.md`). The new modules of version 4 were reviewed in
+two parts: the named inputs from the Borsuk graph bound (`audits/AUDIT_4A.md`, with the response
+`audits/AUDIT_4A_RESPONSE.md`), and Lemmas 6.1 and 6.2 in general with the example in `SG(12,4)` (`audits/AUDIT_4B.md`,
+with the response `audits/AUDIT_4B_RESPONSE.md`).
 
 ## Acknowledgement
 

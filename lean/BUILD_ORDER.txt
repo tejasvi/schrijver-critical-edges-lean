@@ -1,23 +1,25 @@
 # Dependency order of the recorded build: one wave per line; every file imports only files of
 # earlier waves (and Mathlib).
- 1: SGCrit/Spec.lean
+ 1: SGCrit/Spec.lean SGCrit/GaleSign.lean
  2: SGCrit/Basic.lean SGCrit/Spec2.lean
  3: SGCrit/Structure.lean SGCrit/Spec3.lean
- 4: SGCrit/Count.lean
- 5: SGCrit/Key.lean
+ 4: SGCrit/Count.lean SGCrit/Spec4.lean
+ 5: SGCrit/Key.lean SGCrit/Spec5.lean
  6: SGCrit/Special.lean
  7: SGCrit/Colouring.lean SGCrit/Example.lean
  8: SGCrit/Main.lean
  9: SGCrit/Lemma51.lean
 10: SGCrit/Arc.lean SGCrit/Lemma61.lean
-11: SGCrit/Five.lean
-12: SGCrit/Arc6.lean
-13: SGCrit/Six.lean SGCrit/Lemma62.lean
-14: SGCrit/SixTools.lean
+11: SGCrit/Five.lean SGCrit/GaleComb.lean SGCrit/Lemma61Gen.lean
+12: SGCrit/Arc6.lean SGCrit/Gale.lean
+13: SGCrit/Six.lean SGCrit/Lemma62.lean SGCrit/BorsukHom.lean
+14: SGCrit/SixTools.lean SGCrit/Lemma62Gen.lean
 15: SGCrit/SixA.lean
 16: SGCrit/SixB.lean
 17: SGCrit/SixC.lean
 18: SGCrit/SixD.lean
 19: SGCrit/SixE.lean
-20: SGCrit.lean
-21: AxiomsCheck/SGCritAxioms.lean
+20: SGCrit/FromBU.lean
+21: SGCrit/Example124.lean
+22: SGCrit.lean
+23: AxiomsCheck/SGCritAxioms.lean
