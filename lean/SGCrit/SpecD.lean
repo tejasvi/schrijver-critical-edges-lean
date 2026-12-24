@@ -27,9 +27,9 @@ induction of `corL`, and Corollary 7.4 is not formalized. The colourings for `d 
 obtained from the colourings in the note's ancillary files by rotations and reflections of the cycle, and one for
 `d = 6` by the map of Lemma 7.1 from a colouring of `SG(12,3) - V'W'`; all colourings are checked in the kernel.
 
-The second sentence of Theorem 1.4 (for `k = ⌊d/2⌋` some interlacing edge is not critical) is not formalized here:
-for `d = 5` it is [ST20, Theorem 26], and for `d = 6, 7` it rests on unsatisfiable SAT instances whose LRAT proofs
-were checked outside Lean.
+The second sentence of Theorem 1.4 (for `k = ⌊d/2⌋` some interlacing edge is not critical) is stated in
+`SGCrit.SpecE`; for `d = 5` (the note cites [ST20, Theorem 26]) it is proved in `SGCrit.D5W`, and for `d = 6, 7`, where
+it rests on unsatisfiable SAT instances whose LRAT proofs were checked outside Lean, it is not formalized.
 -/
 
 namespace SGCrit

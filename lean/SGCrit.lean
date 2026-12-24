@@ -7,6 +7,8 @@ import SGCrit.Lemma61Gen
 import SGCrit.Example124
 import SGCrit.Contract
 import SGCrit.Thm14All
+import SGCrit.D5W
+import SGCrit.QGXG.Thm15
 
 /-!
 # Critical edges of Schrijver graphs
@@ -44,6 +46,23 @@ Theorem 1.4 for `d = 5, 6, 7` in `SGCrit.Thm14`, `SGCrit.D6Thm`, `SGCrit.D7Thm` 
 (`SGCrit.thm14_colouring_567` with no named input, `SGCrit.thm14_BU_567` with the Borsuk graph bound as the only
 named input). Their finite checks (vertex lists, colouring certificates and coverage of all interlacing edges) are
 checked in the kernel (`decide +kernel`, modules `SGCrit.D5.*`, `SGCrit.D6.*`, `SGCrit.D7.*`). The second sentence
-of Theorem 1.4 is not formalized: for `d = 5` it is [ST20, Theorem 26], and for `d = 6, 7` it rests on LRAT proofs
-checked outside Lean.
+of Theorem 1.4 for `d = 5` (the edge of `SG(9,2)` joining `{1,5}` and `{3,7}`, which the note takes from
+[ST20, Theorem 26]) is stated in `SGCrit.SpecE` and proved with no named input in `SGCrit.D5W` (`SGCrit.d5_edge`,
+`SGCrit.thm14_second_5`): an LRAT refutation (`SGCrit.D5WSteps`) of a clause list generated in Lean
+(`SGCrit.D5WGen`) is checked in the kernel (`SGCrit.D5WCheck`) by a checker with a soundness proof (`SGCrit.Rup`),
+and `SGCrit.D5WSem` turns colourings into satisfying assignments. For `d = 6, 7` the second sentence rests on LRAT
+proofs checked outside Lean and is not formalized.
+Section 9 of version 5 of the note (the projective quadrangulations of Kaiser and Stehlík, Theorem 1.5:
+`QG(n,k) = XG(n,k)`) is formalized in `SGCrit.QGXG.*`, which uses the note's numbering `[n] = {1, …, n}` of Section 9.
+The statements are in `SGCrit.SpecF`. Lemmas 9.1–9.3 (`SGCrit.QGXG.parity`, `SGCrit.QGXG.profile`,
+`SGCrit.QGXG.L1`) and the closure lemmas 9.4–9.7 (`SGCrit.QGXG.L2`, `SGCrit.QGXG.L3`, `SGCrit.QGXG.cor_L3`,
+`SGCrit.QGXG.L4`) are proved with no named input; Lemma 9.9 (`SGCrit.QGXG.disj`) and the induction in the proof of
+Theorem 1.5 (`SGCrit.QGXG.qg_sub_xg`, `SGCrit.QGXG.qg_le_xg`) take Lemma 9.8, the recursion of Kaiser and Stehlík, as
+the named input `SGCrit.QGXG.KSRec`; Theorem 1.5 (`SGCrit.QGXG.thm15`) takes in addition [KS17, Theorem 1] and
+[KS2, Theorem 1.1] as named inputs. There `XG n k` is defined from Section 9 of the note, which identifies its almost-interlacing pairs with the alternators of
+[KS2]; that identification is not formalized, and the named input from [KS2, Theorem 1.1] is read through it. The
+statement that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` is not formalized.
+Record version 6 accompanies version 5 of the note, which adds Section 9 (the projective quadrangulations of Kaiser and
+Stehlík, Theorem 1.5) and moves the remarks, including the example in `SG(12,4)` (Section 9 of version 4), to
+Section 10; it also adds the second sentence of Theorem 1.4 for `d = 5`.
 -/

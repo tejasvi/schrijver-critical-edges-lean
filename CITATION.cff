@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it as below."
 title: "SGCrit: a Lean 4 check of \"Critical edges of Schrijver graphs\""
-version: "5"
+version: "6"
 authors:
   - family-names: "Tomar"
     given-names: "Tejasvi Singh"
-date-released: "2026-12-23"
+date-released: "2026-12-24"
 license: "Apache-2.0"
 keywords:
   - "Lean 4"
@@ -21,4 +21,4 @@ references:
       - family-names: "Tomar"
         given-names: "Tejasvi Singh"
     year: 2026
-    doi: "10.5281/zenodo.25570786"
+    doi: "10.5281/zenodo.25583341"

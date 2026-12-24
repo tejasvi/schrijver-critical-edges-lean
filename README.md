@@ -2,24 +2,32 @@
 
 A Lean 4 / Mathlib formalization of Theorems 1.1, 1.2 and 1.3 of the note below, with their proofs through Lemmas 3.1,
 5.1, 6.1 and 6.2, of Lemmas 6.1 and 6.2 in the generality of the note, of the contraction lemma (Lemma 7.1) and its
-level form (Corollary 7.3), and of the first sentence of Theorem 1.4 (for `d = 5, 6, 7` and `k > ⌊d/2⌋`, an edge of
-`SG(2k+d,k)` is critical if and only if it is interlacing); and a check of Example 2.2 and of the example in
-`SG(12,4)` of Section 9. The finite case checks of Theorem 1.4 (colourings, vertex lists and the coverage of all
-interlacing edges) are checked by the Lean kernel. The two
+level form (Corollary 7.3), of the first sentence of Theorem 1.4 (for `d = 5, 6, 7` and `k > ⌊d/2⌋`, an edge of
+`SG(2k+d,k)` is critical if and only if it is interlacing) and of its second sentence for `d = 5` (the interlacing edge
+of `SG(9,2)` joining `{1,5}` and `{3,7}` is not critical); of Theorem 1.5 (`QG(n,k) = XG(n,k)`, Section 9), with Lemma 9.8
+(the recursion of Kaiser and Stehlík) and two results of Kaiser and Stehlík as named inputs; and a check of Example 2.2
+and of the example in `SG(12,4)` of Section 10. The finite case checks of Theorem 1.4 (colourings, vertex lists, the coverage of all
+interlacing edges, and for its second sentence a refutation of a SAT instance, checked by a checker proved sound in
+Lean) are checked by the Lean kernel. The two
 results from the literature that these proofs use, the lower bound of Lovász and Schrijver and Theorem 20 of Simonyi
 and Tardos, are derived here from a single named input: an equivalent form of the Borsuk–Ulam theorem for Borsuk
 graphs (Lovász 1983; Proposition 13 of Simonyi and Tardos), following their Section 4.1. (The note also cites
 Proposition 21 of Simonyi and Tardos, which the Lean proofs replace by a direct check of the basic colouring.)
 
-> Tejasvi Singh Tomar, *Critical edges of Schrijver graphs* (2026), version 4. https://doi.org/10.5281/zenodo.25570786
+> Tejasvi Singh Tomar, *Critical edges of Schrijver graphs* (2026), version 5. https://doi.org/10.5281/zenodo.25583341
 
 Theorem, lemma and example numbers refer to that version of the note (versions 1–3 were titled *Edges at regular
-vertices of Schrijver graphs are critical*; their results keep their numbers in version 4, whose remarks section is
-now Section 9). The Lean statements were compared with the version whose `main.tex` has sha256
-`208af824da8b70f1752e66e0910c730299c4e71f4839f5ee403086b77cf9ea0c`.
+vertices of Schrijver graphs are critical*; their results keep their numbers in versions 4 and 5; version 5 adds
+Section 9, on the projective quadrangulations of Kaiser and Stehlík, and its remarks section, Section 9 in version 4, is
+Section 10). The Lean statements were compared with the version whose `main.tex` has sha256
+`a7ffcfcd74b004f6529e631172a5dd7f30e7e65cd4e495f94bbb8e80914e2187`.
 
-Version 5 of this record adds Section 7 and the first sentence of Theorem 1.4 of version 4 of the note (see "The
-contraction lemma and Theorem 1.4" below). Version 4 derived the two named inputs of versions 1–3 from the Borsuk
+Version 6 of this record accompanies version 5 of the note. It adds Theorem 1.5 of Section 9 (see "Theorem 1.5" below)
+and the second sentence of Theorem 1.4 for `d = 5` (see "Theorem 1.4, second sentence, for `d = 5`" below); the Lean
+files of version 5 are unchanged in version 6, except the root module `SGCrit.lean`, the
+axiom check and the documentation string of `SGCrit/SpecD.lean` (which now points to the new statements). Version 5
+added Section 7 and the first sentence of Theorem 1.4 of version 4 of the note (see "The contraction lemma and
+Theorem 1.4" below). Version 4 derived the two named inputs of versions 1–3 from the Borsuk
 graph bound and added Lemma 6.1 as stated in the note (for any number of colours), Lemma 6.2 in general position and
 the example in `SG(12,4)`; version 3 added Section 6 of the note (Theorem 1.3 and Lemmas 6.1 and 6.2), and version 2
 Section 5 (Theorem 1.2 and Lemma 5.1). The Lean files of version 4 are unchanged in version 5, except the root module
@@ -141,7 +149,7 @@ as a separate declaration. For the example it is `example124_critical`.
   elements, then `SG(2k+4,k) − VW` has a proper colouring with `5` colours, and `VW` is critical. The sizes of the
   components are written with `fwd`: the component from `a + 2` to `b − 1` has `fwd (a+1) b − 1` elements, and the
   one from `b + 2` to `a − 1` has `fwd (b+1) a − 1`.
-- **The example in `SG(12,4)` of Section 9**: `SGCrit.example124 : SGCrit.stmt_example124`, with no named input,
+- **The example in `SG(12,4)` of Section 10**: `SGCrit.example124 : SGCrit.stmt_example124`, with no named input,
   and `SGCrit.example124_critical : SGCrit.stmt_example124_critical`, under the Borsuk graph bound. For
   `V = {1,3,7,9}` and `W = {2,4,8,10}`: `VW` is interlacing, neither end is regular, and `D = {5,6,11,12}`; the only
   special edge other than `{V, W}` is `{X, Y}` with `X = {1,3,8,10}` and `Y = {2,4,7,9}`; for each end `Z` and each
@@ -199,8 +207,69 @@ all of them.
 `lemma61_gen`, `lemma61_gen_critical`, `lemma62_general`, `lemma62_general_critical`, `example124`,
 `example124_critical`, `lemmaC`, `lemmaC_critical`, `lemmaC_BU`, `cor73`, `thm14_BU_of_colouring`, `d5_colouring`,
 `d5_critical_iff`, `d6_colouring`, `d7_colouring`, `thm14_colouring_5`, `_6`, `_7`, `thm14_BU_5`, `_6`, `_7`,
-`thm14_colouring_567` and `thm14_BU_567` reports
-`[propext, Classical.choice, Quot.sound]` (`AxiomsCheck/SGCritAxioms.lean`).
+`thm14_colouring_567`, `thm14_BU_567`, `RUP.unsat_of_run`, `D5W.cnf_unsat`, `D5W.not_critical_of_unsat`, `d5_edge`,
+`thm14_second_5`, and `QGXG.parity`, `QGXG.profile`, `QGXG.L1`, `QGXG.L2`, `QGXG.L3`, `QGXG.cor_L3`, `QGXG.L4`,
+`QGXG.disj`, `QGXG.qg_sub_xg`, `QGXG.qg_le_xg`, `QGXG.thm15`, `QGXG.qg_adj_iff`, `QGXG.xg_colorable` and
+`QGXG.qg_critical` reports `[propext, Classical.choice, Quot.sound]` (`AxiomsCheck/SGCritAxioms.lean`).
+
+### Theorem 1.4, second sentence, for `d = 5` (version 6)
+
+The statements are in `SGCrit/SpecE.lean`.
+
+- **Theorem 1.4, second sentence, for `d = 5`** (with no named input): `SGCrit.thm14_second_5 :
+  SGCrit.stmt_thm14_second 5`, that is, for `k = ⌊5/2⌋ = 2` some interlacing edge of `SG(9,2)` is not critical; and
+  `SGCrit.d5_edge : SGCrit.stmt_d5_edge`: the vertices `{0,4}` and `{2,6}` of `SG(9,2)` (the note's `{1,5}` and
+  `{3,7}`) form an interlacing edge, and this edge is not critical. The note takes this case from [ST20, Theorem 26].
+  `stmt_thm14_second d` is stated for every `d`; only `d = 5` is proved.
+
+The proof uses no named input, in particular no lower bound on `χ(SG(9,2))`. The clause list `SGCrit.D5W.cnf`
+(`SGCrit/D5WGen.lean`, generated in Lean from the 27 vertices of `SG(9,2)`) says that `SG(9,2) − VW` has a proper
+colouring with `6` colours in which `V` and `W` get colour `0` and the vertices `{1,3}`, `{2,5}`, `{6,8}`, which form a
+clique with `V` in `SG(9,2) − VW`, get the colours `1`, `2`, `3`. A refutation of it in the LRAT format
+(`SGCrit/D5WSteps.lean`, data: 144 added clauses, the last one empty) is checked in the kernel (`SGCrit/D5WCheck.lean`,
+`decide +kernel`, about half a minute and 4 GB of memory) by a checker for reverse unit propagation with hints that is
+proved sound in Lean (`SGCrit/Rup.lean`; `SGCrit.RUP.unsat_of_run`: if the check succeeds, no assignment satisfies all
+clauses). `SGCrit/D5WSem.lean` turns colourings into assignments: after a renaming of the colours that fixes the
+clique, a proper colouring of `SG(9,2) − VW` with `6` colours in which `V` and `W` have the same colour would satisfy
+the clause list. So every proper colouring of `SG(9,2) − VW` with at most `6` colours gives `V` and `W` different
+colours and is a proper colouring of `SG(9,2)`; since `SG(9,2)` has a proper colouring with `7` colours (the colouring
+`U ↦ min(min U, n − 2k + 1)`), the two graphs have proper colourings with the same numbers of colours, and
+`χ(SG(9,2)) ≤ χ(SG(9,2) − VW)`. (For `d = 6, 7` the note justifies its symmetry breaking by
+`χ(SG(2k+d,k)) = d + 2`; this argument does not need that.) The clause list is the same, clause by clause and in the
+same order, as the instance `d5_k2_V1-5_W3-7.cnf` in the ancillary files of the note, from which the refutation was
+produced with the SAT solver CaDiCaL; the Lean statements do not depend on either file.
+
+### Theorem 1.5: `QG(n,k) = XG(n,k)` (version 6)
+
+Section 9 of the note proves that the graphs `QG(n,k)` of Kaiser and Stehlík [KS17] equal the graphs `XG(n,k)` of
+almost-interlacing pairs [KS2]. The Lean files are in `SGCrit/QGXG/` and `SGCrit/SpecF.lean`; as in Section 9 of the
+note, they number the cycle `C_n` by `[n] = {1, …, n}`.
+
+- **Definitions** (`SGCrit/QGXG/Basic.lean`): vertices and pairs, gaps, control systems (C1)–(C4), switching,
+  alternators and almost-interlacing pairs (`SGCrit.QGXG.AlmostInter`). `XG(n,k)` (`SGCrit.QGXG.XG`, in
+  `SGCrit/SpecF.lean`) joins two vertices that form an almost-interlacing pair.
+- **Lemmas 9.1–9.7**, with no named input: Lemma 9.1 (`parity`), Lemma 9.2 (`profile`), Lemma 9.3 (`L1`), Lemma 9.4
+  (`L2`), Lemma 9.5 (`L3`), Corollary 9.6 (`cor_L3`) and Lemma 9.7 (`L4`), in the namespace `SGCrit.QGXG`.
+- **The named input** `SGCrit.QGXG.KSRec`: Lemma 9.8, the recursion of Kaiser and Stehlík for the labels of the edges
+  of `QK(n,k)` (the family `EK`) and of the ball `QB^black(n,k)` (the family `EB`), which the note reads off the
+  construction of [KS17]. It is stated as the inclusions that the proof uses, with `V_0(m,k) = V(m − 1,k)`
+  [KS17, Lemma 3] and without the non-singularity condition of `E_3` (which the note remarks is not needed).
+- **Lemma 9.9** (`disj`) and **the induction** of the proof of Theorem 1.5 (`qg_sub_xg`, `qg_le_xg`): under the
+  recursion, every pair in `EK(n,k)` is almost-interlacing, so every edge of `QG(n,k)` (`SGCrit.QGXG.QG`, the graph
+  with edge family `EK`) is an edge of `XG(n,k)`.
+- **Theorem 1.5**: `SGCrit.QGXG.thm15 : SGCrit.QGXG.stmt_thm15`. Under the recursion, and with the named inputs
+  `χ(QG(n,k)) ≥ n − 2k + 2` ([KS17, Theorem 1]) and "every edge of `XG(n,k)` is critical" ([KS2, Theorem 1.1]),
+  `QG(n,k) = XG(n,k)`. The bound `χ(XG(n,k)) ≤ n − 2k + 2` is proved (`xg_colorable`). Hence two vertices are adjacent
+  in `QG(n,k)` exactly when they form an almost-interlacing pair (`qg_adj_iff`), and every edge of `QG(n,k)` is
+  critical (`qg_critical`).
+
+The closure lemmas are proved with an invariant instead of the note's gap-by-gap parity checks
+(`SGCrit.QGXG.altOK_iff_const`): for a list of control pairs `(c_i, d_i)` and disjoint `A`, `B` with `|A ∪ B|` even,
+switching gives an interlacing pair exactly when `[z ∈ A] + |{i : d_i ≤ z}| + |{i : z ≤ c_i}| + |{s ∈ A ∪ B : s ≤ z}|`
+has the same parity for all `z ∈ A ∪ B`; each closure lemma compares this quantity at a few points before and after
+the change. `XG n k` is defined from Section 9 of the note, which identifies its almost-interlacing pairs with the
+alternators of [KS2]; that identification is not formalized, and the named input from [KS2, Theorem 1.1] is read
+through it. The statement that `XG(n,k)` is a quadrangulation of `RP^{n−2k}` is not formalized.
 
 ## How the proof follows the note
 
@@ -312,21 +381,24 @@ Lemmas 6.1 and 6.2 in general, and the example (new in version 4):
 Not formalised: Remark 4.1 (at the end of Section 4); the remark after the proof
 of Theorem 1.3 (the case `k = 2`, by [ST20, Theorem 26]); [ST20, Proposition 13], the Borsuk–Ulam theorem in the
 form of the named input `BorsukGraphBound`; [ST20, Lemmas 14 and 16 and Propositions 15 and 17] as separate
-statements (they are weaker forms of Lemma 18 and Proposition 19); in Section 9, the discussion of the basic
+statements (they are weaker forms of Lemma 18 and Proposition 19); in Section 10, the discussion of the basic
 colouring by maxima, and, in the paragraph "Interlacing edges", the status of Conjecture 1 of Simonyi and Tardos,
 the conclusion drawn from the vertices `U` (that neither `X` nor `Y` can be recoloured, so that no basic colouring
 works for this edge), the remark on the second hypothesis of Lemma 5.1, and the vertices `S*` and `U_a`; and the
-computations reported in the abstract and in Section 9 (the `SG(18,6)` example, the checks for `n ≤ 27`, the SAT
+computations reported in the abstract and in Section 10 (the `SG(18,6)` example, the checks for `n ≤ 27`, the SAT
 runs, and the colouring of `SG(12,4) − VW` found by a SAT solver); Corollary 7.4 (the reformulation of Conjecture 1
-of Simonyi and Tardos) and Conjecture 9.1; and the second sentence of Theorem 1.4 (for `k = ⌊d/2⌋` some interlacing
-edge of `SG(2k+d,k)` is not critical): for `d = 5` the note cites [ST20, Theorem 26], and for `d = 6, 7` it rests on
-unsatisfiable SAT instances whose LRAT proofs were checked with `lrat-check` outside Lean (ancillary files of the
-note). None of these is used in the proofs of the colouring parts.
+of Simonyi and Tardos) and Conjecture 10.1; the second sentence of Theorem 1.4 for `d = 6, 7` (for `k = 3` some
+interlacing edge of `SG(12,3)`, respectively `SG(13,3)`, is not critical), which rests on unsatisfiable SAT instances
+whose LRAT proofs were checked with `lrat-check` outside Lean (ancillary files of the note); and, in Section 9, Lemma 9.8
+(the named input `KSRec`), [KS17, Theorem 1] and [KS2, Theorem 1.1] (named inputs of Theorem 1.5), the identification of
+the note's alternators with those of [KS2], the statement that `XG(n,k)` is a quadrangulation of `RP^{n−2k}`, and
+Remarks 9.10 and 9.11 (the computer checks of Remark 9.11 are not used in the proof). None of these is used in the
+proofs of the colouring parts.
 
 ## Building
 
 Lean `v4.35.0` (`lean/lean-toolchain`) and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`.
-The recorded build did not use `lake`: it compiled each of the 180 Lean files directly with `lean`, in the
+The recorded build did not use `lake`: it compiled each of the 202 Lean files directly with `lean`, in the
 dependency order of `lean/BUILD_ORDER.txt` (waves of files compiled in parallel, each file importing only files of
 earlier waves), from an empty object directory and against a prebuilt Mathlib at that commit, with no errors and no
 warnings; the only compiler output is that of the axiom check (compiler output in `build_final/`). The build ran in
@@ -344,14 +416,15 @@ in the same way (`audits/AUDIT_2.md`, with the response `audits/AUDIT_2_RESPONSE
 (`audits/AUDIT_3.md`, with the response `audits/AUDIT_3_RESPONSE.md`). The new modules of version 4 were reviewed in
 two parts: the named inputs from the Borsuk graph bound (`audits/AUDIT_4A.md`, with the response
 `audits/AUDIT_4A_RESPONSE.md`), and Lemmas 6.1 and 6.2 in general with the example in `SG(12,4)` (`audits/AUDIT_4B.md`,
-with the response `audits/AUDIT_4B_RESPONSE.md`). The contraction lemma was reviewed against the author's draft of it (written
-before version 4 of the note and called "the contract" in that review; there the lemma is called Lemma C') in
-`audits/AUDIT_5A.md`, with
-the response `audits/AUDIT_5A_RESPONSE.md`. The statements of Corollary 7.3 and Theorem 1.4 and the proofs for
+with the response `audits/AUDIT_4B_RESPONSE.md`). The contraction lemma was reviewed against the author's draft of
+it (written before version 4 of the note and called "the contract" in that review; there the lemma is called
+Lemma C') in `audits/AUDIT_5A.md`, with the response `audits/AUDIT_5A_RESPONSE.md`. The statements of Corollary 7.3 and Theorem 1.4 and the proofs for
 `d = 5, 6` were reviewed in `audits/AUDIT_5B.md` (response `audits/AUDIT_5B_RESPONSE.md`), and the proof for `d = 7`
 together with the fixes of the first review in `audits/AUDIT_5C.md` (response `audits/AUDIT_5C_RESPONSE.md`). The
-audit reports of version 5 refer to the Lean tree, the build records and the working log of the record by neutral
-descriptions; their findings and verdicts are unchanged.
+second sentence of Theorem 1.4 for `d = 5` (version 6) was reviewed in `audits/AUDIT_6A.md` (response
+`audits/AUDIT_6A_RESPONSE.md`), and Section 9 of version 5 of the note (Theorem 1.5) in `audits/AUDIT_6B.md` (response
+`audits/AUDIT_6B_RESPONSE.md`). The audit reports of versions 5 and 6 refer to the Lean tree, the build records and
+the working log of the record by neutral descriptions; their findings and verdicts are unchanged.
 
 ## Acknowledgement
 
