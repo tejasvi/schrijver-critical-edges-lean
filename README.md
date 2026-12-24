@@ -5,7 +5,9 @@ A Lean 4 / Mathlib formalization of Theorems 1.1, 1.2 and 1.3 of the note below,
 level form (Corollary 7.3), of the first sentence of Theorem 1.4 (for `d = 5, 6, 7` and `k > ⌊d/2⌋`, an edge of
 `SG(2k+d,k)` is critical if and only if it is interlacing) and of its second sentence for `d = 5` (the interlacing edge
 of `SG(9,2)` joining `{1,5}` and `{3,7}` is not critical); of Theorem 1.5 (`QG(n,k) = XG(n,k)`, Section 9), with Lemma 9.8
-(the recursion of Kaiser and Stehlík) and two results of Kaiser and Stehlík as named inputs; and a check of Example 2.2
+(the recursion of Kaiser and Stehlík) and two results of Kaiser and Stehlík as named inputs (the definitions of Kaiser
+and Stehlík for the graphs `XG(n,k)` are formalized as written in their paper and identified with those of the note);
+and a check of Example 2.2
 and of the example in `SG(12,4)` of Section 10. The finite case checks of Theorem 1.4 (colourings, vertex lists, the coverage of all
 interlacing edges, and for its second sentence a refutation of a SAT instance, checked by a checker proved sound in
 Lean) are checked by the Lean kernel. The two
@@ -22,10 +24,15 @@ Section 9, on the projective quadrangulations of Kaiser and Stehlík, and its re
 Section 10). The Lean statements were compared with the version whose `main.tex` has sha256
 `a7ffcfcd74b004f6529e631172a5dd7f30e7e65cd4e495f94bbb8e80914e2187`.
 
-Version 6 of this record accompanies version 5 of the note. It adds Theorem 1.5 of Section 9 (see "Theorem 1.5" below)
-and the second sentence of Theorem 1.4 for `d = 5` (see "Theorem 1.4, second sentence, for `d = 5`" below); the Lean
-files of version 5 are unchanged in version 6, except the root module `SGCrit.lean`, the
-axiom check and the documentation string of `SGCrit/SpecD.lean` (which now points to the new statements). Version 5
+Version 7 of this record accompanies version 5 of the note, as version 6 does. It adds the definitions of Kaiser and
+Stehlík [KS2] for the graphs `XG(n,k)`, as written in their paper, and the proof that they give the almost-interlacing
+pairs of Section 9 of the note; Theorem 1.5 is now also stated with the named input [KS2, Theorem 1.1] about the graph
+of [KS2] itself (see "The definitions of [KS2]" below). The Lean files of version 6 are unchanged in version 7, except
+the root module `SGCrit.lean`, the axiom check and the documentation strings of `SGCrit/SpecF.lean` and
+`SGCrit/QGXG/Thm15.lean`. Version 6 added Theorem 1.5 of Section 9 (see "Theorem 1.5" below) and the second sentence of
+Theorem 1.4 for `d = 5` (see "Theorem 1.4, second sentence, for `d = 5`" below); the Lean files of version 5 are
+unchanged in version 6, except the root module `SGCrit.lean`, the axiom check and the documentation string of
+`SGCrit/SpecD.lean` (which points to the new statements). Version 5
 added Section 7 and the first sentence of Theorem 1.4 of version 4 of the note (see "The contraction lemma and
 Theorem 1.4" below). Version 4 derived the two named inputs of versions 1–3 from the Borsuk
 graph bound and added Lemma 6.1 as stated in the note (for any number of colours), Lemma 6.2 in general position and
@@ -267,9 +274,32 @@ The closure lemmas are proved with an invariant instead of the note's gap-by-gap
 (`SGCrit.QGXG.altOK_iff_const`): for a list of control pairs `(c_i, d_i)` and disjoint `A`, `B` with `|A ∪ B|` even,
 switching gives an interlacing pair exactly when `[z ∈ A] + |{i : d_i ≤ z}| + |{i : z ≤ c_i}| + |{s ∈ A ∪ B : s ≤ z}|`
 has the same parity for all `z ∈ A ∪ B`; each closure lemma compares this quantity at a few points before and after
-the change. `XG n k` is defined from Section 9 of the note, which identifies its almost-interlacing pairs with the
-alternators of [KS2]; that identification is not formalized, and the named input from [KS2, Theorem 1.1] is read
-through it. The statement that `XG(n,k)` is a quadrangulation of `RP^{n−2k}` is not formalized.
+the change. `XG n k` is defined from Section 9 of the note, which identifies its alternators with those of [KS2,
+Section 3], and so its almost-interlacing pairs with those of [KS2]; version 7 formalizes this identification (next
+section). The statement that `XG(n,k)` is a quadrangulation of `RP^{n−2k}` is not formalized.
+
+### The definitions of [KS2] (version 7)
+
+The statements are in `SGCrit/SpecG.lean`, the definitions in `SGCrit/QGXG/KS2.lean` (namespace `SGCrit.QGXG.KS2`;
+[KS2] is cited with the numbering and definitions of arXiv:2007.09204v1, Sections 2 and 3).
+
+- **Definitions of [KS2], as written there**: the interval `[a, b]` of `C_n` (`cIcc`), `AB`-admissible intervals
+  (`Admissible`: `|[d,c] ∩ A| = |[d,c] ∩ B| = c` and `c, d ∉ A ∪ B`), switching at `[d, c]` by symmetric differences
+  (`switch`) and along a sequence of intervals, in order (`switchAlong`), interlacing pairs (`Interlacing`: `A` and `B`
+  alternate on `[n]`, read from `1` to `n`), and almost-interlacing pairs (`AlmostInter`: lists
+  `1 ≤ c_1 < ⋯ < c_m ≤ k − 1` and `k + 1 ≤ d_m < ⋯ < d_1 ≤ n` such that every `[d_i, c_i]` is `AB`-admissible and
+  switching along `([d_i, c_i])_{i ∈ [m]}` gives an interlacing pair). `SGCrit.QGXG.XGks` is the graph `XG(n,k)` of
+  [KS2].
+- **The identification**, with no named input: `SGCrit.QGXG.KS2.almostInter_iff` (a pair is almost-interlacing in the
+  sense of [KS2] if and only if it is in the sense of Section 9 of the note) and `SGCrit.QGXG.xg_eq :
+  SGCrit.QGXG.stmt_xg_eq` (`XGks n k = XG n k`). The only step that is not a matter of form is that alternation read
+  from `1` to `n` implies cyclic alternation, because `|A ∪ B| = 2k` is even (`SGCrit.QGXG.const_of_lin`).
+- **Theorem 1.5 with the input from [KS2] stated in its definitions**: `SGCrit.QGXG.thm15_ks2 :
+  SGCrit.QGXG.stmt_thm15_ks2`. Under the recursion (`KSRec`), if `χ(QG(n,k)) ≥ n − 2k + 2` ([KS17, Theorem 1]) and
+  every edge of the graph `XG(n,k)` of [KS2] is critical ([KS2, Theorem 1.1]), then `QG(n,k)` is that graph; under the
+  same hypotheses, two vertices are adjacent in `QG(n,k)` exactly when they form an almost-interlacing pair in the
+  sense of [KS2] (`qg_adj_iff_ks2`), and every edge of `QG(n,k)` is critical (`qg_critical_ks2`). `KSRec` and the
+  input from [KS17] are stated, as before, through the note's reading of the construction of [KS17].
 
 ## How the proof follows the note
 
@@ -390,15 +420,14 @@ runs, and the colouring of `SG(12,4) − VW` found by a SAT solver); Corollary 7
 of Simonyi and Tardos) and Conjecture 10.1; the second sentence of Theorem 1.4 for `d = 6, 7` (for `k = 3` some
 interlacing edge of `SG(12,3)`, respectively `SG(13,3)`, is not critical), which rests on unsatisfiable SAT instances
 whose LRAT proofs were checked with `lrat-check` outside Lean (ancillary files of the note); and, in Section 9, Lemma 9.8
-(the named input `KSRec`), [KS17, Theorem 1] and [KS2, Theorem 1.1] (named inputs of Theorem 1.5), the identification of
-the note's alternators with those of [KS2], the statement that `XG(n,k)` is a quadrangulation of `RP^{n−2k}`, and
+(the named input `KSRec`), [KS17, Theorem 1] and [KS2, Theorem 1.1] (named inputs of Theorem 1.5), the statement that `XG(n,k)` is a quadrangulation of `RP^{n−2k}`, and
 Remarks 9.10 and 9.11 (the computer checks of Remark 9.11 are not used in the proof). None of these is used in the
 proofs of the colouring parts.
 
 ## Building
 
 Lean `v4.35.0` (`lean/lean-toolchain`) and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`.
-The recorded build did not use `lake`: it compiled each of the 202 Lean files directly with `lean`, in the
+The recorded build did not use `lake`: it compiled each of the 205 Lean files directly with `lean`, in the
 dependency order of `lean/BUILD_ORDER.txt` (waves of files compiled in parallel, each file importing only files of
 earlier waves), from an empty object directory and against a prebuilt Mathlib at that commit, with no errors and no
 warnings; the only compiler output is that of the axiom check (compiler output in `build_final/`). The build ran in
@@ -423,8 +452,10 @@ Lemma C') in `audits/AUDIT_5A.md`, with the response `audits/AUDIT_5A_RESPONSE.m
 together with the fixes of the first review in `audits/AUDIT_5C.md` (response `audits/AUDIT_5C_RESPONSE.md`). The
 second sentence of Theorem 1.4 for `d = 5` (version 6) was reviewed in `audits/AUDIT_6A.md` (response
 `audits/AUDIT_6A_RESPONSE.md`), and Section 9 of version 5 of the note (Theorem 1.5) in `audits/AUDIT_6B.md` (response
-`audits/AUDIT_6B_RESPONSE.md`). The audit reports of versions 5 and 6 refer to the Lean tree, the build records and
-the working log of the record by neutral descriptions; their findings and verdicts are unchanged.
+`audits/AUDIT_6B_RESPONSE.md`). The definitions of [KS2] and their identification with Section 9 (version 7) were
+reviewed against the text of [KS2] in `audits/AUDIT_7A.md` (response `audits/AUDIT_7A_RESPONSE.md`). The audit reports
+of versions 5, 6 and 7 refer to the Lean tree, the build records and the working log of the record by neutral
+descriptions; their findings and verdicts are unchanged.
 
 ## Acknowledgement
 

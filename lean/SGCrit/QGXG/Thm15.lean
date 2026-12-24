@@ -9,9 +9,11 @@ moreover `χ(QG(n,k)) ≥ n - 2k + 2` ([KS17, Theorem 1]) and every edge of `XG(
 then the two graphs are equal (`thm15`): an edge `e` of `XG(n,k)` missing from `QG(n,k)` would give
 `n - 2k + 2 ≤ χ(QG(n,k)) ≤ χ(XG(n,k) - e) < χ(XG(n,k)) ≤ n - 2k + 2`. In particular two vertices are adjacent in
 `QG(n,k)` exactly when they form an almost-interlacing pair (`qg_adj_iff`), and every edge of `QG(n,k)` is critical
-(`qg_critical`). `XG n k` is defined from Section 9 of the note, which identifies its almost-interlacing pairs with the
-alternators of [KS2]; that identification is not formalized, and the named input from [KS2, Theorem 1.1] is read
-through it. The statement that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` is not formalized.
+(`qg_critical`). `XG n k` is defined from Section 9 of the note, which identifies its alternators with those of
+[KS2, Section 3], and so its almost-interlacing pairs with those of [KS2]. That identification is proved with the
+definitions of [KS2] as written there (`SGCrit.QGXG.KS2.almostInter_iff`, `SGCrit.QGXG.xg_eq`), and
+`SGCrit.QGXG.thm15_ks2` uses it to prove Theorem 1.5 with the named input [KS2, Theorem 1.1] about the graph of
+[KS2]. The statement that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` is not formalized.
 -/
 
 namespace SGCrit.QGXG

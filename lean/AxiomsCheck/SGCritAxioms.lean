@@ -69,3 +69,9 @@ import SGCrit
 #print axioms SGCrit.QGXG.qg_adj_iff
 #print axioms SGCrit.QGXG.xg_colorable
 #print axioms SGCrit.QGXG.qg_critical
+#print axioms SGCrit.QGXG.const_of_lin
+#print axioms SGCrit.QGXG.KS2.almostInter_iff
+#print axioms SGCrit.QGXG.xg_eq
+#print axioms SGCrit.QGXG.thm15_ks2
+#print axioms SGCrit.QGXG.qg_adj_iff_ks2
+#print axioms SGCrit.QGXG.qg_critical_ks2

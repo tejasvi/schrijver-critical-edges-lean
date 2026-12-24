@@ -2,16 +2,16 @@
 
 | Check | Result |
 |---|---|
-| Forbidden tokens (`sorry`, `admit`, `native_decide`, `axiom`) in the 202 Lean files | 0 |
+| Forbidden tokens (`sorry`, `admit`, `native_decide`, `axiom`) in the 205 Lean files | 0 |
 | `set_option` lines (all `maxHeartbeats`, in `SGCrit/SixC.lean` and `SGCrit/SixD.lean`, unchanged since version 3) | 5 |
-| Final build `build_final`: modules with exit code 0 | 202/202 |
-| Compiler output (errors or warnings) of the 201 library modules | none |
-| `#print axioms` lines of `AxiomsCheck/SGCritAxioms.lean` within `[propext, Classical.choice, Quot.sound]` | 67/67 |
-| Lean files whose SHA-256 equals the hash recorded by the build | 202/202 |
-| Files of version 5 unchanged (other than the root module, the axiom check and the documentation string of `SpecD`) | 177/177 |
-| New Lean files in version 6 | 22 |
+| Final build `build_final`: modules with exit code 0 | 205/205 |
+| Compiler output (errors or warnings) of the 204 library modules | none |
+| `#print axioms` lines of `AxiomsCheck/SGCritAxioms.lean` within `[propext, Classical.choice, Quot.sound]` | 73/73 |
+| Lean files whose SHA-256 equals the hash recorded by the build | 205/205 |
+| Files of version 6 unchanged (other than the root module, the axiom check and the documentation strings of `SpecF` and `QGXG/Thm15`) | 198/198 |
+| New Lean files in version 7 | 3 |
 
-## Lean sources (18156 lines)
+## Lean sources (18618 lines)
 
 | File | Lines | SHA-256 |
 |---|---:|---|
@@ -27,7 +27,7 @@
 | `lean/SGCrit/Gen.lean` | 195 | `8d8d0e7823a8c57a93af14987d35b280c741ea3e496b03b71d2c64110f199e44` |
 | `lean/SGCrit/Count.lean` | 117 | `b5eb1b2f14eeae882804dc397cb001a60540a340ad912d52463963b4a9a4b44d` |
 | `lean/SGCrit/Spec5.lean` | 110 | `08fcd80c34811481ad6193d848e850b7b1381004524b57ed770504ce0a292d67` |
-| `lean/SGCrit/SpecD.lean` (changed in version 6) | 65 | `3bf85974db96cc524cd3a683527d04c321dea4c3338479238a302e53e46918e9` |
+| `lean/SGCrit/SpecD.lean` | 65 | `3bf85974db96cc524cd3a683527d04c321dea4c3338479238a302e53e46918e9` |
 | `lean/SGCrit/Key.lean` | 517 | `3ed48d628b34b8d97783779bd0792057343a4e58bb55c33d427a1ebaed93a484` |
 | `lean/SGCrit/SpecC.lean` | 56 | `98333bba2c3892b1c9ae83dee4f43c7f9e407b81d3be81f0dfa0f6e4def08c80` |
 | `lean/SGCrit/Special.lean` | 293 | `0002e999fc15cedda6cdfc2fff9979f4a4d4ada53954713154770fd562b65bfd` |
@@ -193,30 +193,33 @@
 | `lean/SGCrit/D7/Cov5.lean` | 29 | `c935060b491fd040c1678dc066c6a1d6d11c1e4db13ea29bcfa15187ee7d3af2` |
 | `lean/SGCrit/D7Thm.lean` | 57 | `e52a7ec8856622d9ef9c14f551ae65d99a2cd2c791bfe6ecd53e1650ce227a9e` |
 | `lean/SGCrit/Thm14All.lean` | 23 | `3d41e518368768ff926a71e456d41b4f1f872f3628bceeffc47c81c6b48ce0c5` |
-| `lean/SGCrit/Rup.lean` (new in version 6) | 203 | `babdb973908793c4e3846a799563e49c152995a5703ba9e57d24256dfe4fd49c` |
-| `lean/SGCrit/SpecE.lean` (new in version 6) | 31 | `2b67fd193d70d8ae243e5824519cbb09f724856dcfd478aec4a60f514572e192` |
-| `lean/SGCrit/D5WGen.lean` (new in version 6) | 46 | `ced9dff94f623f2b909a4f4e099bac5b5f7aaeb2e0f61ded5c218d28ea96b03e` |
-| `lean/SGCrit/D5WSteps.lean` (new in version 6) | 165 | `d3a79647b28e8381dea2b03ffb2c225a98022c2c47ee7d6a66f17c07af52582d` |
-| `lean/SGCrit/D5WCheck.lean` (new in version 6) | 28 | `c7aad4b2758d068d0d3bcc65977d625dde32f6b3bdd71da62970e914a236ecb7` |
-| `lean/SGCrit/D5WSem.lean` (new in version 6) | 270 | `01514f5b9cba4083542618a1e5a3948e4bf01b2e6eeaa91271c77df26c6c694f` |
-| `lean/SGCrit/D5W.lean` (new in version 6) | 33 | `fa1137f60ad0c2d5f3175066481b450a2db591b18d4385dcd2da754a8daa1a36` |
-| `lean/SGCrit/QGXG/Basic.lean` (new in version 6) | 241 | `0a40a4d6ca40a55f01cd319ccbd457a6c881bca890433c081299361466f6b645` |
-| `lean/SGCrit/QGXG/Const.lean` (new in version 6) | 160 | `7fa29388df8d15ca659ec817cf5a6c889361360a4b77859c8b416db57fff7c5b` |
-| `lean/SGCrit/QGXG/Move.lean` (new in version 6) | 150 | `e7576a80c6e0f2062122edea5f9c8d9f5554a02404ff11137f91d4a87e001567` |
-| `lean/SGCrit/QGXG/L2.lean` (new in version 6) | 224 | `62ec1dc5b908cf3c13a7f1d87db4e0e0634c7d9c42efba7b0d33ec2a74bff8d9` |
-| `lean/SGCrit/QGXG/L2b.lean` (new in version 6) | 331 | `81e6bcead7c85410197bb676d3d9a8a50e76d9da882c9234387ad04949636441` |
-| `lean/SGCrit/QGXG/L2c.lean` (new in version 6) | 375 | `13b1025694789c0635fb61e4b47fef5f23985d5318653d32b26c7405375ca450` |
-| `lean/SGCrit/QGXG/L3.lean` (new in version 6) | 229 | `87d86b3bd107e88e94edbd54382e3b1cc56afd97722b44a8109f02cd95982d83` |
-| `lean/SGCrit/QGXG/L3b.lean` (new in version 6) | 302 | `8676a5533eded9a395642f527d99714bcce58892159e093f2d129c1f2b1a0591` |
-| `lean/SGCrit/QGXG/L4a.lean` (new in version 6) | 222 | `3818fbf5cdff5995b9df18d24c5170d074eab528447f66b20aab2786f369e66d` |
-| `lean/SGCrit/QGXG/L4b.lean` (new in version 6) | 114 | `a8a4c7fee54dab13baf58048e060e7f98c81e8682081f187592bdef5f5a52900` |
-| `lean/SGCrit/QGXG/L4c.lean` (new in version 6) | 512 | `9083a4f5e5938b152c8e5acb2bcb66c8cef473eb523a3a37d18641e3b84cc805` |
-| `lean/SGCrit/QGXG/Base.lean` (new in version 6) | 233 | `5dab58357765bbc98236544ab727422f686f3a44175b9343bfd75cb4dfa66b39` |
-| `lean/SGCrit/QGXG/Rec.lean` (new in version 6) | 358 | `20203326d3ec20ac410748818f898165c63a7fef58312b7f9f76411b7584a2e9` |
-| `lean/SGCrit/SpecF.lean` (new in version 6) | 62 | `cb51c3d90492035e70cb7df00d7818497eea807ba653d553bdb4c164f654cba5` |
-| `lean/SGCrit/QGXG/Thm15.lean` (new in version 6) | 108 | `9f4b59cec246e61c2567cb2b3c6c17e8ffeb04b5e4d08472492ecda46b27f4b0` |
-| `lean/SGCrit.lean` (changed in version 6) | 68 | `ef5aa509746d479d9af8b31fe315ae1713d3e18695a0ece03c2be1c318ac257f` |
-| `lean/AxiomsCheck/SGCritAxioms.lean` (changed in version 6) | 71 | `adce5670b157ba7affcbed485d0f91720640f6d2b5deb0c793874d599f56d975` |
+| `lean/SGCrit/Rup.lean` | 203 | `babdb973908793c4e3846a799563e49c152995a5703ba9e57d24256dfe4fd49c` |
+| `lean/SGCrit/SpecE.lean` | 31 | `2b67fd193d70d8ae243e5824519cbb09f724856dcfd478aec4a60f514572e192` |
+| `lean/SGCrit/D5WGen.lean` | 46 | `ced9dff94f623f2b909a4f4e099bac5b5f7aaeb2e0f61ded5c218d28ea96b03e` |
+| `lean/SGCrit/D5WSteps.lean` | 165 | `d3a79647b28e8381dea2b03ffb2c225a98022c2c47ee7d6a66f17c07af52582d` |
+| `lean/SGCrit/D5WCheck.lean` | 28 | `c7aad4b2758d068d0d3bcc65977d625dde32f6b3bdd71da62970e914a236ecb7` |
+| `lean/SGCrit/D5WSem.lean` | 270 | `01514f5b9cba4083542618a1e5a3948e4bf01b2e6eeaa91271c77df26c6c694f` |
+| `lean/SGCrit/D5W.lean` | 33 | `fa1137f60ad0c2d5f3175066481b450a2db591b18d4385dcd2da754a8daa1a36` |
+| `lean/SGCrit/QGXG/Basic.lean` | 241 | `0a40a4d6ca40a55f01cd319ccbd457a6c881bca890433c081299361466f6b645` |
+| `lean/SGCrit/QGXG/Const.lean` | 160 | `7fa29388df8d15ca659ec817cf5a6c889361360a4b77859c8b416db57fff7c5b` |
+| `lean/SGCrit/QGXG/Move.lean` | 150 | `e7576a80c6e0f2062122edea5f9c8d9f5554a02404ff11137f91d4a87e001567` |
+| `lean/SGCrit/QGXG/L2.lean` | 224 | `62ec1dc5b908cf3c13a7f1d87db4e0e0634c7d9c42efba7b0d33ec2a74bff8d9` |
+| `lean/SGCrit/QGXG/L2b.lean` | 331 | `81e6bcead7c85410197bb676d3d9a8a50e76d9da882c9234387ad04949636441` |
+| `lean/SGCrit/QGXG/L2c.lean` | 375 | `13b1025694789c0635fb61e4b47fef5f23985d5318653d32b26c7405375ca450` |
+| `lean/SGCrit/QGXG/L3.lean` | 229 | `87d86b3bd107e88e94edbd54382e3b1cc56afd97722b44a8109f02cd95982d83` |
+| `lean/SGCrit/QGXG/L3b.lean` | 302 | `8676a5533eded9a395642f527d99714bcce58892159e093f2d129c1f2b1a0591` |
+| `lean/SGCrit/QGXG/L4a.lean` | 222 | `3818fbf5cdff5995b9df18d24c5170d074eab528447f66b20aab2786f369e66d` |
+| `lean/SGCrit/QGXG/L4b.lean` | 114 | `a8a4c7fee54dab13baf58048e060e7f98c81e8682081f187592bdef5f5a52900` |
+| `lean/SGCrit/QGXG/KS2.lean` (new in version 7) | 342 | `a89362a1575ead3971cef57bd2a2d8048b7f7def588d4414e92c2a0b8d46ba28` |
+| `lean/SGCrit/QGXG/L4c.lean` | 512 | `9083a4f5e5938b152c8e5acb2bcb66c8cef473eb523a3a37d18641e3b84cc805` |
+| `lean/SGCrit/QGXG/Base.lean` | 233 | `5dab58357765bbc98236544ab727422f686f3a44175b9343bfd75cb4dfa66b39` |
+| `lean/SGCrit/QGXG/Rec.lean` | 358 | `20203326d3ec20ac410748818f898165c63a7fef58312b7f9f76411b7584a2e9` |
+| `lean/SGCrit/SpecF.lean` (changed in version 7) | 68 | `e4ec4e8c3022791cae5f6990a7ed413a7c66e69bed9b7bd0a4eb711825fee72f` |
+| `lean/SGCrit/QGXG/Thm15.lean` (changed in version 7) | 110 | `a7e59ab870cc5e4d4020f46fc9eed72855a461c563a6c8da3347c0306d6f525c` |
+| `lean/SGCrit/SpecG.lean` (new in version 7) | 42 | `fff61d2afc6405f121a86096f0a9ed608605383ffa65a160c17ff36f2c04b665` |
+| `lean/SGCrit/QGXG/Thm15KS2.lean` (new in version 7) | 58 | `cda038686c6685e66568e0e4e20a734e86e20ba96a7000f78eb09229c39b86f4` |
+| `lean/SGCrit.lean` (changed in version 7) | 74 | `4ce55707d09db6d461d46f81963bc91dce6a655f6ed2a1e76d85df1bc9e09ec3` |
+| `lean/AxiomsCheck/SGCritAxioms.lean` (changed in version 7) | 77 | `78a182a3a803cdf6581e1567826fd5ee5b0ecad82caf89da8d2cf8605b45b7f8` |
 
 ## Build configuration
 

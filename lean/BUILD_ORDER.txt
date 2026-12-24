@@ -1,6 +1,6 @@
 # Dependency order of the recorded build: one wave per line; every file imports only files of
 # earlier waves (and Mathlib). The build ran in two consecutive parts that continued the same
-# object directory: waves 1-40 and 41-100.
+# object directory: waves 1-40 and 41-101.
  1: SGCrit/GaleSign.lean SGCrit/Spec.lean
  2: SGCrit/Spec2.lean SGCrit/Basic.lean SGCrit/Mask.lean
  3: SGCrit/Structure.lean SGCrit/Cert.lean SGCrit/Spec3.lean
@@ -93,11 +93,12 @@
 90: SGCrit/QGXG/L3.lean
 91: SGCrit/QGXG/L3b.lean
 92: SGCrit/QGXG/L4a.lean
-93: SGCrit/QGXG/L4b.lean
+93: SGCrit/QGXG/L4b.lean SGCrit/QGXG/KS2.lean
 94: SGCrit/QGXG/L4c.lean
 95: SGCrit/QGXG/Base.lean
 96: SGCrit/QGXG/Rec.lean
 97: SGCrit/SpecF.lean
-98: SGCrit/QGXG/Thm15.lean
-99: SGCrit.lean
-100: AxiomsCheck/SGCritAxioms.lean
+98: SGCrit/QGXG/Thm15.lean SGCrit/SpecG.lean
+99: SGCrit/QGXG/Thm15KS2.lean
+100: SGCrit.lean
+101: AxiomsCheck/SGCritAxioms.lean

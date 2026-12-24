@@ -20,8 +20,11 @@ library the cycle `C_n` has vertex set `[n] = {1, …, n}`, as in Section 9 of t
   Theorem 1]) and "every edge of `XG(n,k)` is critical" ([KS2, Theorem 1.1]), `QG(n,k) = XG(n,k)`. (The bound
   `χ(XG(n,k)) ≤ n - 2k + 2` is proved: `SGCrit.QGXG.xg_colorable`.)
 
-They are proved in `SGCrit.QGXG.Thm15` (`qg_le_xg`, `thm15`; also `qg_adj_iff` and `qg_critical`). `XG n k` is defined from Section 9 of the note, which identifies its almost-interlacing pairs with the alternators of
-[KS2]; that identification is not formalized, and the named input from [KS2, Theorem 1.1] is read through it. The
+They are proved in `SGCrit.QGXG.Thm15` (`qg_le_xg`, `thm15`; also `qg_adj_iff` and `qg_critical`). `XG n k` is
+defined from Section 9 of the note, which identifies its alternators with those of [KS2, Section 3], and so its
+almost-interlacing pairs with those of [KS2]. That identification is proved with the definitions of [KS2] as written
+there (`SGCrit.QGXG.KS2.almostInter_iff`, `SGCrit.QGXG.xg_eq`; statements in `SGCrit.SpecG`), and
+`SGCrit.QGXG.thm15_ks2` proves Theorem 1.5 with the named input [KS2, Theorem 1.1] about the graph of [KS2]. The
 statement that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` is not formalized.
 -/
 
@@ -49,9 +52,12 @@ def stmt_qg_le_xg : Prop :=
     QG EK n k ≤ XG n k
 
 /-- **Theorem 1.5** (with named inputs): under the recursion of Lemma 9.8, if `χ(QG(n,k)) ≥ n - 2k + 2` ([KS17,
-Theorem 1]) and every edge of `XG(n,k)` is critical ([KS2, Theorem 1.1]), then `QG(n,k) = XG(n,k)`. `XG n k` is defined from Section 9 of the note, which identifies its almost-interlacing pairs with the alternators of
-[KS2]; that identification is not formalized, and the named input from [KS2, Theorem 1.1] is read through it. The
-statement that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` is not formalized. -/
+Theorem 1]) and every edge of `XG(n,k)` is critical ([KS2, Theorem 1.1]), then `QG(n,k) = XG(n,k)`. `XG n k` is
+defined from Section 9 of the note, which identifies its alternators with those of [KS2, Section 3], and so its
+almost-interlacing pairs with those of [KS2]. That identification is proved with the definitions of [KS2] as written
+there (`SGCrit.QGXG.KS2.almostInter_iff`, `SGCrit.QGXG.xg_eq`), and `stmt_thm15_ks2` (in `SGCrit.SpecG`) states
+Theorem 1.5 with the named input [KS2, Theorem 1.1] about the graph of [KS2]. The statement that `XG(n,k)` is a
+quadrangulation of `RP^{n-2k}` is not formalized. -/
 def stmt_thm15 : Prop :=
   ∀ EK EB : ℕ → ℕ → Set (Finset ℕ × Finset ℕ), KSRec EK EB → ∀ n k : ℕ, 1 ≤ k → 2 * k + 1 ≤ n →
     ((n - 2 * k + 2 : ℕ) : ℕ∞) ≤ (QG EK n k).chromaticNumber →
