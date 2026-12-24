@@ -9,6 +9,8 @@ import SGCrit.Spec4
   after the rotation that puts the run `{a, a+1}` at `{0, 1}`, `stmt_lemma62`).
 * `stmt_example124`, `stmt_example124_critical`: the example in `SG(12,4)` of Section 9 of the note, version 4
   ("Interlacing edges"; Section 7 of version 3).
+
+Since version 8 the named inputs of these statements are not needed: see `SGCrit.SpecI`.
 -/
 
 namespace SGCrit
@@ -16,8 +18,7 @@ namespace SGCrit
 /-- The hypotheses of Lemma 6.1, as stated in the note, for an edge `VW` of `SG(n,k)` and special edges
 `e_i = {Z_i, Y_i}` (`i ∈ ι`) with colours `c_i = col i`:
 * `VW` is an edge, every `e_i` is a special edge, the `e_i` are distinct (`Z_i = Z_j` or `Z_i = Y_j` forces
-  `i = j`), and every special edge is `{V, W}` or some `e_i`; the `e_i` may include `{V, W}`, which slightly
-  generalises the lemma;
+  `i = j`), and every special edge is `{V, W}` or some `e_i`; the `e_i` may include `{V, W}`;
 * every `c_i` lies outside `V ∪ W` (in `D`), and `c_i - 1, c_i + 1 ∈ Y_i`;
 * for every set `T` of at least two distinct colours and every choice of indices `sel c` with `c_{sel c} = c`
   (`c ∈ T`), the set `(⋂_{c ∈ T} Y_{sel c}) ∖ N(T)` has fewer than `k - |T|` elements, where

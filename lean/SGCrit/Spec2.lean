@@ -14,7 +14,8 @@ critical". The conventions are those of `SGCrit.Spec`. The proofs are in `SGCrit
   it: each of the `k` open arcs between cyclically consecutive elements of `X` contains an element of `Y`, hence
   exactly one (this equivalence is not used, and not proved, in Lean).
 * `premise_ST20 n k`: [ST20, Theorem 20] for `SG(n,k)`: an edge that is not interlacing is not critical (named
-  input, not proved here; it is used only for the "only if" direction of Theorem 1.2).
+  input of versions 2 and 3, proved with no named input in version 8 as `SGCrit.Fan.ST20_all`; it is used only for the
+  "only if" direction of Theorem 1.2).
 * `stmt_colouring5` (with no named input): if `VW` is an interlacing edge of `SG(2k+3,k)`, then `SG(2k+3,k) - VW`
   has a proper colouring with `4` colours.
 * `stmt_thm12`: Theorem 1.2 relative to the named inputs `premise_LS (2k+3) k` and `premise_ST20 (2k+3) k`: for
@@ -40,7 +41,7 @@ def Interlacing {n : ℕ} (X Y : Finset (Fin n)) : Prop :=
   (∀ y ∈ Y, ∀ y' ∈ Y, y ≠ y' → ∃ x ∈ X, 0 < fwd y x ∧ fwd y x < fwd y y')
 
 /-- The named input for `(n, k)`: [ST20, Theorem 20] for `SG(n,k)`: an edge of `SG(n,k)` that is not interlacing
-is not critical. It is not proved here. -/
+is not critical. It is proved, with no named input, as `SGCrit.Fan.ST20_all`. -/
 def premise_ST20 (n k : ℕ) : Prop :=
   ∀ V W : SGVert n k, (SG n k).Adj V W → ¬ Interlacing V.1 W.1 → ¬ IsCriticalEdge (SG n k) s(V, W)
 
@@ -66,8 +67,8 @@ def IsSpecialPair {n : ℕ} (k : ℕ) (V W X Y : Finset (Fin n)) : Prop :=
 the only special edge other than `{V, W}`, and that some `c` outside `V ∪ W` has `c - 1 ∈ Y` and `c + 1 ∈ Y`.
 Then `SG(n,k) - VW` has a proper colouring with `n - 2k + 1` colours.
 
-Formally, every special edge is `{V, W}` or `{X, Y}`; this also allows `{X, Y} = {V, W}`, so the statement slightly
-generalises the lemma. `c - 1 ∈ Y` is written as: every `x` with `cycSucc x = c` lies in `Y`. -/
+Formally, every special edge is `{V, W}` or `{X, Y}`; this also allows `{X, Y} = {V, W}`. `c - 1 ∈ Y` is written as:
+every `x` with `cycSucc x = c` lies in `Y`. -/
 def stmt_lemma51 : Prop :=
   ∀ (n k : ℕ) (V W : SGVert n k) (X Y : Finset (Fin n)) (c : Fin n), (SG n k).Adj V W →
     IsSpecialPair k V.1 W.1 X Y →

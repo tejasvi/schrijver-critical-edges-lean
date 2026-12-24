@@ -26,6 +26,10 @@ almost-interlacing pairs with those of [KS2]. That identification is proved with
 there (`SGCrit.QGXG.KS2.almostInter_iff`, `SGCrit.QGXG.xg_eq`; statements in `SGCrit.SpecG`), and
 `SGCrit.QGXG.thm15_ks2` proves Theorem 1.5 with the named input [KS2, Theorem 1.1] about the graph of [KS2]. The
 statement that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` is not formalized.
+
+`SGCrit.SpecH` states the equality of Theorem 1.5 with one named input, the recursion of Lemma 9.8 with its inclusions
+in both directions (`KSRecEq`; version 6 of the note states the lemma in this form): [KS17, Theorem 1] and [KS2,
+Theorem 1.1] are not needed for it. `SGCrit.SpecJ` states that the edges are critical, given the lower bound for the chromatic number.
 -/
 
 namespace SGCrit.QGXG

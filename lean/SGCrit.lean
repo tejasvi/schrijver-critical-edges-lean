@@ -10,65 +10,81 @@ import SGCrit.Thm14All
 import SGCrit.D5W
 import SGCrit.QGXG.Thm15
 import SGCrit.QGXG.Thm15KS2
+import SGCrit.QGXG.Thm15Rec
+import SGCrit.QGXG.Crit
+import SGCrit.Fan.Thms
 
 /-!
 # Critical edges of Schrijver graphs
 
 Root module. The statements of Theorem 1.1 are in `SGCrit.Spec`; Theorem 1.1 is proved in `SGCrit.Main`
-(`SGCrit.colouring`, `SGCrit.critical`, `SGCrit.critical_of_SchrijverBound`); `SGCrit.Example` checks
-Example 2.2.
-The statements of Section 5 (Theorem 1.2, five-chromatic Schrijver graphs, and Lemma 5.1) are in `SGCrit.Spec2`;
-they are proved in `SGCrit.Lemma51` (`SGCrit.lemma51`, `SGCrit.lemma51_critical`) and `SGCrit.Five`
-(`SGCrit.colouring5`, `SGCrit.thm12`). The statements of Section 6 (Theorem 1.3, six-chromatic Schrijver graphs, and
-the forms of Lemmas 6.1 and 6.2 that its proof uses) are in `SGCrit.Spec3`; they are proved in `SGCrit.Lemma61`
-(`SGCrit.lemma61`), `SGCrit.Lemma62` (`SGCrit.lemma62`) and `SGCrit.SixE` (`SGCrit.colouring6`, `SGCrit.thm13`).
-The statements added in version 4 of this Lean record (which accompanied version 3 of the note): the named inputs
-from the Borsuk graph bound of [ST20, Section 4.1], are in
-`SGCrit.Spec4`; Gale's lemma is proved in `SGCrit.Gale` (`SGCrit.gale_stmt`), the homomorphisms from Borsuk graphs
-in `SGCrit.BorsukHom`, and the named inputs and Theorems 1.1–1.3 with the single named input `BorsukGraphBound` in
-`SGCrit.FromBU` (`SGCrit.schrijver_BU`, `SGCrit.ST20_strong_BU`, `SGCrit.ST20_chromatic_BU`, `SGCrit.ST20_BU`,
-`SGCrit.critical_BU`,
-`SGCrit.thm12_BU`, `SGCrit.thm13_BU`).
-The further statements of version 4 of this Lean record (Lemma 6.1 as stated in the note, Lemma 6.2 in general
-position, and
-the example in `SG(12,4)` of Section 9 of version 4 of the note, Section 7 of version 3) are in `SGCrit.Spec5`;
-they are proved in `SGCrit.Lemma61Gen`
+(`SGCrit.colouring`, `SGCrit.critical`, `SGCrit.critical_of_SchrijverBound`); `SGCrit.Example` checks Example 2.2. The
+statements of Section 5 (Theorem 1.2, five-chromatic Schrijver graphs, and Lemma 5.1) are in `SGCrit.Spec2`; they are
+proved in `SGCrit.Lemma51` (`SGCrit.lemma51`, `SGCrit.lemma51_critical`) and `SGCrit.Five` (`SGCrit.colouring5`,
+`SGCrit.thm12`). The statements of Section 6 (Theorem 1.3, six-chromatic Schrijver graphs, and the forms of Lemmas 6.1
+and 6.2 that its proof uses) are in `SGCrit.Spec3`; they are proved in `SGCrit.Lemma61` (`SGCrit.lemma61`),
+`SGCrit.Lemma62` (`SGCrit.lemma62`) and `SGCrit.SixE` (`SGCrit.colouring6`, `SGCrit.thm13`). The statements added in
+version 4 of this Lean record (which accompanied version 3 of the note): the named inputs from the Borsuk graph bound of
+[ST20, Section 4.1], are in `SGCrit.Spec4`; Gale's lemma is proved in `SGCrit.Gale` (`SGCrit.gale_stmt`), the
+homomorphisms from Borsuk graphs in `SGCrit.BorsukHom`, and the named inputs and Theorems 1.1–1.3 with the single named
+input `BorsukGraphBound` in `SGCrit.FromBU` (`SGCrit.schrijver_BU`, `SGCrit.ST20_strong_BU`, `SGCrit.ST20_chromatic_BU`,
+`SGCrit.ST20_BU`, `SGCrit.critical_BU`, `SGCrit.thm12_BU`, `SGCrit.thm13_BU`). The further statements of version 4 of
+this Lean record (Lemma 6.1 as stated in the note, Lemma 6.2 in general position, and the example in `SG(12,4)` of
+Section 9 of version 4 of the note, Section 7 of version 3) are in `SGCrit.Spec5`; they are proved in `SGCrit.Lemma61Gen`
 (`SGCrit.lemma61_gen`, `SGCrit.lemma61_gen_critical`), `SGCrit.Lemma62Gen` (`SGCrit.lemma62_general`,
-`SGCrit.lemma62_general_critical`) and `SGCrit.Example124` (`SGCrit.example124`, `SGCrit.example124_critical`).
-Versions of this Lean record and of the note: record versions 1–4 accompany versions 1–3 of the note (version 4 of
-the record, whose new results are in `SGCrit.Spec4` and `SGCrit.Spec5`, accompanies version 3 of the note); record
-version 5 accompanies version 4 of the note, *Critical edges of Schrijver graphs* (versions 1–3 were titled *Edges
-at regular vertices of Schrijver graphs are critical*), which adds Section 7 (a contraction lemma) and Section 8
-(Theorem 1.4) and moves the remarks to Section 9.
-Lemma 7.1 of version 4 of the note (the contraction lemma) is stated in `SGCrit.SpecC` and proved in `SGCrit.Contract`
-(`SGCrit.lemmaC`, `SGCrit.lemmaC_critical`, `SGCrit.lemmaC_BU`). Corollary 7.3 (level form) and Theorem 1.4 are
-stated in `SGCrit.SpecD`; Corollary 7.3 is proved as `SGCrit.cor73` (`SGCrit.Thm14`), and the first sentence of
-Theorem 1.4 for `d = 5, 6, 7` in `SGCrit.Thm14`, `SGCrit.D6Thm`, `SGCrit.D7Thm` and `SGCrit.Thm14All`
-(`SGCrit.thm14_colouring_567` with no named input, `SGCrit.thm14_BU_567` with the Borsuk graph bound as the only
-named input). Their finite checks (vertex lists, colouring certificates and coverage of all interlacing edges) are
-checked in the kernel (`decide +kernel`, modules `SGCrit.D5.*`, `SGCrit.D6.*`, `SGCrit.D7.*`). The second sentence
-of Theorem 1.4 for `d = 5` (the edge of `SG(9,2)` joining `{1,5}` and `{3,7}`, which the note takes from
-[ST20, Theorem 26]) is stated in `SGCrit.SpecE` and proved with no named input in `SGCrit.D5W` (`SGCrit.d5_edge`,
-`SGCrit.thm14_second_5`): an LRAT refutation (`SGCrit.D5WSteps`) of a clause list generated in Lean
-(`SGCrit.D5WGen`) is checked in the kernel (`SGCrit.D5WCheck`) by a checker with a soundness proof (`SGCrit.Rup`),
-and `SGCrit.D5WSem` turns colourings into satisfying assignments. For `d = 6, 7` the second sentence rests on LRAT
-proofs checked outside Lean and is not formalized.
-Section 9 of version 5 of the note (the projective quadrangulations of Kaiser and Stehlík, Theorem 1.5:
+`SGCrit.lemma62_general_critical`) and `SGCrit.Example124` (`SGCrit.example124`, `SGCrit.example124_critical`). Versions
+of this Lean record and of the note: record versions 1–4 accompany versions 1–3 of the note (version 4 of the record,
+whose new results are in `SGCrit.Spec4` and `SGCrit.Spec5`, accompanies version 3 of the note); record version 5
+accompanies version 4 of the note, *Critical edges of Schrijver graphs* (versions 1–3 were titled *Edges at regular
+vertices of Schrijver graphs are critical*), which adds Section 7 (a contraction lemma) and Section 8 (Theorem 1.4) and
+moves the remarks to Section 9. Lemma 7.1 of version 4 of the note (the contraction lemma) is stated in `SGCrit.SpecC`
+and proved in `SGCrit.Contract` (`SGCrit.lemmaC`, `SGCrit.lemmaC_critical`, `SGCrit.lemmaC_BU`). Corollary 7.3 (level
+form) and Theorem 1.4 are stated in `SGCrit.SpecD`; Corollary 7.3 is proved as `SGCrit.cor73` (`SGCrit.Thm14`), and the
+first sentence of Theorem 1.4 for `d = 5, 6, 7` in `SGCrit.Thm14`, `SGCrit.D6Thm`, `SGCrit.D7Thm` and `SGCrit.Thm14All`
+(`SGCrit.thm14_colouring_567` with no named input, `SGCrit.thm14_BU_567` with the Borsuk graph bound as the only named
+input). Their finite checks (vertex lists, colouring certificates and coverage of all interlacing edges) are checked in
+the kernel (`decide +kernel`, modules `SGCrit.D5.*`, `SGCrit.D6.*`, `SGCrit.D7.*`). The second sentence of Theorem 1.4
+for `d = 5` (the edge of `SG(9,2)` joining `{1,5}` and `{3,7}`, which the note takes from [ST20, Theorem 26]) is stated
+in `SGCrit.SpecE` and proved with no named input in `SGCrit.D5W` (`SGCrit.d5_edge`, `SGCrit.thm14_second_5`): an LRAT
+refutation (`SGCrit.D5WSteps`) of a clause list generated in Lean (`SGCrit.D5WGen`) is checked in the kernel
+(`SGCrit.D5WCheck`) by a checker with a soundness proof (`SGCrit.Rup`), and `SGCrit.D5WSem` turns colourings into
+satisfying assignments. For `d = 6, 7` the second sentence rests on LRAT proofs checked outside Lean and is not
+formalized. Section 9 of version 5 of the note (the projective quadrangulations of Kaiser and Stehlík, Theorem 1.5:
 `QG(n,k) = XG(n,k)`) is formalized in `SGCrit.QGXG.*`, which uses the note's numbering `[n] = {1, …, n}` of Section 9.
 The statements are in `SGCrit.SpecF` and `SGCrit.SpecG`. Lemmas 9.1–9.3 (`SGCrit.QGXG.parity`, `SGCrit.QGXG.profile`,
 `SGCrit.QGXG.L1`) and the closure lemmas 9.4–9.7 (`SGCrit.QGXG.L2`, `SGCrit.QGXG.L3`, `SGCrit.QGXG.cor_L3`,
 `SGCrit.QGXG.L4`) are proved with no named input; Lemma 9.9 (`SGCrit.QGXG.disj`) and the induction in the proof of
-Theorem 1.5 (`SGCrit.QGXG.qg_sub_xg`, `SGCrit.QGXG.qg_le_xg`) take Lemma 9.8, the recursion of Kaiser and Stehlík, as
-the named input `SGCrit.QGXG.KSRec`; Theorem 1.5 (`SGCrit.QGXG.thm15`) takes in addition [KS17, Theorem 1] and
-[KS2, Theorem 1.1] as named inputs. There `XG n k` is defined from Section 9 of the note, which identifies its
-alternators with those of [KS2, Section 3], and so its almost-interlacing pairs with those of [KS2]. The definitions
-of [KS2] are stated as written there in `SGCrit.QGXG.KS2`, and the identification of the almost-interlacing pairs of
-[KS2] with those of the note is proved (`SGCrit.QGXG.KS2.almostInter_iff`, `SGCrit.QGXG.xg_eq`); `SGCrit.SpecG`
-states Theorem 1.5 with the named input [KS2, Theorem 1.1] about the graph of [KS2] (proved: `SGCrit.QGXG.thm15_ks2`;
-also `SGCrit.QGXG.qg_adj_iff_ks2` and `SGCrit.QGXG.qg_critical_ks2`). The statement that `XG(n,k)` is a
-quadrangulation of `RP^{n-2k}` is not formalized.
+Theorem 1.5 (`SGCrit.QGXG.qg_sub_xg`, `SGCrit.QGXG.qg_le_xg`) take Lemma 9.8, the recursion of Kaiser and Stehlík, as the
+named input `SGCrit.QGXG.KSRec`; Theorem 1.5 (`SGCrit.QGXG.thm15`) takes in addition [KS17, Theorem 1] and [KS2, Theorem
+1.1] as named inputs. There `XG n k` is defined from Section 9 of the note, which identifies its alternators with those
+of [KS2, Section 3], and so its almost-interlacing pairs with those of [KS2]. The definitions of [KS2] are stated as
+written there in `SGCrit.QGXG.KS2`, and the identification of the almost-interlacing pairs of [KS2] with those of the
+note is proved (`SGCrit.QGXG.KS2.almostInter_iff`, `SGCrit.QGXG.xg_eq`); `SGCrit.SpecG` states Theorem 1.5 with the named
+input [KS2, Theorem 1.1] about the graph of [KS2] (proved: `SGCrit.QGXG.thm15_ks2`; also `SGCrit.QGXG.qg_adj_iff_ks2` and
+`SGCrit.QGXG.qg_critical_ks2`). The statement that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` is not formalized.
 Record version 6 accompanies version 5 of the note, which adds Section 9 (the projective quadrangulations of Kaiser and
-Stehlík, Theorem 1.5) and moves the remarks, including the example in `SG(12,4)` (Section 9 of version 4), to
-Section 10; it also adds the second sentence of Theorem 1.4 for `d = 5`. Record version 7 adds the definitions of
-[KS2] and the identification above (`SGCrit.QGXG.KS2`, `SGCrit.SpecG`, `SGCrit.QGXG.Thm15KS2`).
+Stehlík, Theorem 1.5) and moves the remarks, including the example in `SG(12,4)` (Section 9 of version 4), to Section 10;
+it also adds the second sentence of Theorem 1.4 for `d = 5`. Record version 7 adds the definitions of [KS2] and the
+identification above (`SGCrit.QGXG.KS2`, `SGCrit.SpecG`, `SGCrit.QGXG.Thm15KS2`).
+
+Record version 8 accompanies version 6 of the note, which proves Theorem 1.5 directly. This record proves, with no named
+input, the results that its versions 4 to 7 derive from the Borsuk graph bound: `SGCrit.Fan.Chain` proves a parity lemma
+for chains of sign vectors (a case of the combinatorial lemma of Ky Fan), `SGCrit.Fan.Blocks` and `SGCrit.Fan.Bound`
+derive a lower bound for colourings from it, and `SGCrit.Fan.Thms` proves the statements of `SGCrit.SpecI`:
+`χ(SG(n,k)) = n - 2k + 2` (Schrijver; `SGCrit.Fan.schrijver`, `SGCrit.Fan.sg_chromatic`), [ST20, Theorem 20]
+(`SGCrit.Fan.ST20_all`, `SGCrit.Fan.ST20_strong_all`, `SGCrit.Fan.ST20_chromatic_all`), Theorems 1.1, 1.2 and 1.3
+(`SGCrit.Fan.critical_all`, `SGCrit.Fan.thm12_all`, `SGCrit.Fan.thm13_all`), the first sentence of Theorem 1.4 for
+`d = 5, 6, 7` (`SGCrit.Fan.thm14_all_567`), the criticality forms of Lemmas 5.1, 6.1, 6.2 and 7.1, and the criticality of
+the edge of `SG(12,4)` of Section 10 (`SGCrit.Fan.example124_all`).
+
+For Section 9 it follows version 6 of the note. The equality `QG(n,k) = XG(n,k)` (Proposition 9.11) has one named input, the
+recursion of Lemma 9.8 with its inclusions in both directions (`SGCrit.QGXG.KSRecEq`): `SGCrit.QGXG.Conv` proves the descent
+(Lemma 9.10) and `SGCrit.QGXG.ConvRec` the converse inclusion; the statements are in `SGCrit.SpecH` (`SGCrit.QGXG.thm15_rec`,
+`SGCrit.QGXG.thm15_ks2_rec`). For the graph defined in Lean by the recursion (`SGCrit.QGXG.Lab`) the equality has no named
+input (`SGCrit.QGXG.thm15_lab`). `SGCrit.QGXG.CoreDown` proves that `X ↦ core(X) - 1` is a homomorphism from `XG(n,k)` to
+`XG(n-2,k-1)` (Corollary 9.12). `SGCrit.QGXG.Col` and `SGCrit.QGXG.ColInd` construct, with no named input, a proper colouring
+of `XG(n,k)` without an edge with `n - 2k + 1` colours (Proposition 9.13; cf. [KS2, Theorem 1.1]). The statements are in
+`SGCrit.SpecJ`, their proofs in `SGCrit.QGXG.Crit`; every edge of `QG(n,k)` is critical, with two named inputs, the recursion
+and the lower bound `χ(QG(n,k)) ≥ n - 2k + 2` ([KS17, Theorem 1]) (`SGCrit.QGXG.qg_critical_rec`). The recursion itself, that
+lower bound, and the statement that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` are not proved here.
 -/

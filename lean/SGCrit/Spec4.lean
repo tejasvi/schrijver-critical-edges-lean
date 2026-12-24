@@ -11,7 +11,7 @@ classical theorem, an equivalent form of the Borsuk–Ulam theorem ([ST20, Propo
   `S^d` of `ℝ^{d+1}`; two distinct points `x, y` are adjacent when `‖x + y‖ < ε`. (Definition 7 has no
   distinctness condition; this changes nothing for `ε ≤ 2` and only removes the loops that the literal definition
   has for `ε > 2`.)
-* `BorsukGraphBound` (the named input of version 4 of this record): `χ(B(d, ε)) ≥ d + 2` for every `d ≥ 0` and every
+* `BorsukGraphBound` (the named input of versions 4 to 7 of this record): `χ(B(d, ε)) ≥ d + 2` for every `d ≥ 0` and every
   `ε > 0`.
 * `stmt_gale`: [ST20, Lemma 18] (the strong form of Gale's lemma shown by the proof of Lemma 3.5.1 in Matoušek's
   book, attributed there to an observation of Ziegler), with no named input: there are `d + 2k` points of `S^d` such
@@ -26,6 +26,8 @@ classical theorem, an equivalent form of the Borsuk–Ulam theorem ([ST20, Propo
 * `stmt_ST20`: the named input `premise_ST20 n k` of versions 2 and 3 for all `n, k` from `BorsukGraphBound`.
 * `stmt_critical_BU`, `stmt_thm12_BU`, `stmt_thm13_BU`: Theorems 1.1, 1.2 and 1.3 with `BorsukGraphBound` as their
   only named input.
+
+Since version 8 none of these results needs the Borsuk graph bound: `SGCrit.SpecI` states them with no named input.
 -/
 
 namespace SGCrit
@@ -43,10 +45,10 @@ def borsukGraph (d : ℕ) (ε : ℝ) : SimpleGraph (Metric.sphere (0 : Euc d) 1)
     lt_of_eq_of_lt (congrArg (fun v : Euc d => ‖v‖) (add_comm (y : Euc d) (x : Euc d))) h.2⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
 
-/-- The named input of version 4 of this record: [ST20, Proposition 13], an equivalent form of the Borsuk–Ulam
+/-- The named input of versions 4 to 7 of this record: [ST20, Proposition 13], an equivalent form of the Borsuk–Ulam
 theorem (Lovász 1983):
 for every `d ≥ 0` and every `ε > 0` the Borsuk graph `B(d, ε)` has chromatic number at least `d + 2`, that is, no
-proper colouring with `d + 1` colours. It is not proved here. -/
+proper colouring with `d + 1` colours. It is not proved here, and since version 8 no result needs it (`SGCrit.SpecI`). -/
 def BorsukGraphBound : Prop :=
   ∀ (d : ℕ) (ε : ℝ), 0 < ε → ¬ (borsukGraph d ε).Colorable (d + 1)
 

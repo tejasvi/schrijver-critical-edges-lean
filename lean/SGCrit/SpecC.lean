@@ -14,6 +14,8 @@ relabelled by `relab x : i ↦ x + 2 + i (mod n)`, so that `x + 2` becomes `0` a
   `V'W'`; and every proper colouring of `SG(n-2,k-1) - V'W'` with `m` colours gives one of `SG(n,k) - VW`.
 * `stmt_lemmaC_critical`: relative to the named input `premise_LS n k`, if `V'W'` is critical then `VW` is critical.
 * `stmt_lemmaC_BU`: the same with the Borsuk graph bound as the only named input.
+
+Since version 8 these named inputs are not needed: see `SGCrit.SpecI`.
 -/
 
 namespace SGCrit

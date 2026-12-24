@@ -15,7 +15,8 @@ with the definitions of Kaiser and Stehlík [KS2, Sections 2 and 3] as they are 
 * `stmt_thm15_ks2`: Theorem 1.5 with the named inputs Lemma 9.8 (`KSRec`), [KS17, Theorem 1] (about `QG(n,k)`) and
   [KS2, Theorem 1.1] (about `XGks n k`).
 
-Proved in `SGCrit.QGXG.Thm15KS2` (`xg_eq`, `thm15_ks2`).
+Proved in `SGCrit.QGXG.Thm15KS2` (`xg_eq`, `thm15_ks2`). `SGCrit.SpecH` states the same equality without the named inputs
+[KS17, Theorem 1] and [KS2, Theorem 1.1], from the recursion with its inclusions in both directions (`KSRecEq`).
 -/
 
 namespace SGCrit.QGXG

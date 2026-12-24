@@ -15,7 +15,8 @@ are adjacent when they are disjoint.
 * `stmt_colouring` (with no named input): if `V` is a regular vertex and `VW` is an edge of `SG(n,k)`, then
   `SG(n,k) - VW` has a proper colouring with `n - 2k + 1` colours.
 * `stmt_critical`: if moreover `χ(SG(n,k)) ≥ n - 2k + 2` (the named input `premise_LS n k`: Schrijver's
-  theorem (1978), extending Lovász's bound (1978)), then the edge `VW` is critical.
+  theorem (1978), extending Lovász's bound (1978)), then the edge `VW` is critical. Since version 8 of this record that
+  bound is proved (`SGCrit.Fan.schrijver`), and Theorem 1.1 has no named input (`SGCrit.Fan.critical_all`).
 -/
 
 namespace SGCrit
@@ -54,12 +55,14 @@ def stmt_colouring : Prop :=
 
 /-- The named input for `(n, k)`: `χ(SG(n,k)) ≥ n - 2k + 2`, i.e. `SG(n,k)` has no proper colouring with
 `n - 2k + 1` colours. For `n ≥ 2k ≥ 2` this is the lower bound of Lovász (1978) for Kneser graphs, shown by
-Schrijver (1978) to hold already for `SG(n,k)`. It is not proved here. -/
+Schrijver (1978) to hold already for `SG(n,k)`. It is a hypothesis of `stmt_critical` and of the other statements
+relative to named inputs. Versions 4 to 7 of this record derive it from the Borsuk graph bound (`stmt_schrijver`), and
+version 8 proves it (`SGCrit.Fan.schrijver`). -/
 def premise_LS (n k : ℕ) : Prop :=
   ¬ (SG n k).Colorable (n - 2 * k + 1)
 
-/-- Schrijver's theorem (1978), extending Lovász's bound (1978), for all `n ≥ 2k ≥ 2` (named input, not
-proved here). -/
+/-- Schrijver's theorem (1978), extending Lovász's bound (1978), for all `n ≥ 2k ≥ 2` (a named input in versions 1 to 3,
+derived from the Borsuk graph bound in versions 4 to 7, and proved in version 8: `SGCrit.Fan.schrijver`). -/
 def SchrijverBound : Prop :=
   ∀ n k : ℕ, 1 ≤ k → 2 * k ≤ n → premise_LS n k
 

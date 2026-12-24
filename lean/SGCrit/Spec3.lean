@@ -18,6 +18,7 @@ and the forms of Lemmas 6.1 and 6.2 that its proof uses. The conventions are tho
   the lemma at the first two positions (`{0, 1}` here, `{1, 2}` in the note's numbering).
 For both lemmas, criticality follows from the colouring under the named input `premise_LS n k`
 (`critical_of_colorable`).
+Since version 8 these named inputs are not needed: see `SGCrit.SpecI`.
 -/
 
 namespace SGCrit

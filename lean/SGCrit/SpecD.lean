@@ -30,6 +30,8 @@ obtained from the colourings in the note's ancillary files by rotations and refl
 The second sentence of Theorem 1.4 (for `k = ⌊d/2⌋` some interlacing edge is not critical) is stated in
 `SGCrit.SpecE`; for `d = 5` (the note cites [ST20, Theorem 26]) it is proved in `SGCrit.D5W`, and for `d = 6, 7`, where
 it rests on unsatisfiable SAT instances whose LRAT proofs were checked outside Lean, it is not formalized.
+
+Since version 8 the Borsuk graph bound is not needed for the first sentence of Theorem 1.4: see `SGCrit.SpecI`.
 -/
 
 namespace SGCrit
