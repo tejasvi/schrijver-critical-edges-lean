@@ -16,7 +16,8 @@ combinatorial argument (`SGCrit.Fan`), so that the results that used them have n
 * `stmt_ST20_strong_all`, `stmt_ST20_chromatic_all`: [ST20, Theorem 20], second part: after deleting all non-interlacing
   edges at one vertex the chromatic number is still `n - 2k + 2`; `stmt_ST20_all`: no non-interlacing edge is critical.
 * `stmt_critical_all`, `stmt_thm12_all`, `stmt_thm13_all`: Theorems 1.1, 1.2 and 1.3 of the note.
-* `stmt_thm14_all d`: Theorem 1.4 of the note, first sentence, for this `d` (proved for `d = 5, 6, 7`).
+* `stmt_thm14_all d`: the statement of the first sentence of Theorem 1.4 of the note, for this `d`. Version 7 of the note has
+  `d = 5, 6, 7`; the statement is also proved for `d = 8` (`SGCrit.D8All`).
 * `stmt_lemma51_critical_all`, `stmt_lemma61_critical_all`, `stmt_lemma62_critical_all`: Lemmas 5.1, 6.1 and 6.2,
   criticality.
 * `stmt_lemmaC_all`: the contraction lemma (Lemma 7.1), criticality.

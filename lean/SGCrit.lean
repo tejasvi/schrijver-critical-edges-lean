@@ -16,6 +16,9 @@ import SGCrit.QGXG.CritAll
 import SGCrit.Fan.Thms
 import SGCrit.Ordered.Ramsey
 import SGCrit.Ordered.Circular
+import SGCrit.Shape.LongThm
+import SGCrit.D8All
+import SGCrit.D9All
 
 /-!
 # Critical edges of Schrijver graphs
@@ -113,4 +116,24 @@ which `A` and `B` consist of the first elements of the blocks (`SGCrit.Ordered.a
 (`SGCrit.Ordered.lab_ok`) and the first statement of Theorem 1.6, `SGCrit.Ordered.Zigzag` Proposition 10.7 and Corollary 10.8 (1),
 `SGCrit.Ordered.Circular` the second statement of Theorem 1.6, and `SGCrit.Ordered.Ramsey` Corollary 1.7. Lemmas 10.1 to 10.3 as
 stated in the note, Remark 10.6 and Propositions 10.9 to 10.12 are not formalized.
+
+Record version 11 accompanies version 8 of the note. It adds results on critical edges, with no named input; the statements are in
+`SGCrit.SpecM`, and in `SGCrit.SpecI` for `d = 8`. In version 8 of the note Theorem 1.4 has three parts; its first and second sentence in
+versions 4 to 7, for `d = 5, 6, 7`, are contained in parts (i) and (ii).
+* Theorem 1.4 (i) for `d = 8`: for every `k ≥ 5`, an edge of `SG(2k+8,k)` is critical if and only if it is interlacing
+  (`SGCrit.thm14_all_8`; colouring part `SGCrit.thm14_colouring_8`).
+* Theorem 1.4 (iii), `d = 9`: for every `k ≥ 6`, an edge of `SG(2k+9,k)` is critical if and only if it is interlacing
+  (`SGCrit.d9_critical`; colouring part `SGCrit.d9_colouring`). For `k = 5`, an interlacing edge `VW` of `SG(19,5)` is critical if some two
+  elements outside `V ∪ W` are consecutive (`SGCrit.d9_five_critical`). The other interlacing edges of `SG(19,5)` are the rotations of one
+  edge; nothing is proved about them.
+* Theorem 4.2 and Corollary 4.3: an interlacing edge `VW` of `SG(2k+d,k)`, `d ≥ 1`, such that no two elements outside `V ∪ W` are
+  consecutive is critical if `V ∪ W` contains `d + 2` consecutive elements (`SGCrit.Shape.long_critical`), in particular if
+  `k > d(d + 1)/2` (`SGCrit.Shape.isolated_critical`). Theorem 4.4 and Lemma 4.5 are not formalized.
+`SGCrit.Shape.Word` describes an interlacing edge of `SG(2k+d,k)`, up to rotation and reflection, by the word of the `d` component sizes
+(`0` inside a run of elements outside `V ∪ W`), on which the contraction lemma acts by subtracting `2` from an entry `≥ 3`.
+`SGCrit.Shape.Star` checks colourings whose classes are stars with few exceptions, by bitwise operations on numbers that describe all
+vertices at once; `SGCrit.Shape.Table` computes these numbers for `d = 9` by a recursion in `n` and `k`; `SGCrit.Shape.Cover`
+and `SGCrit.Shape.Zero` reduce all levels `k` to finitely many words. The data are in `SGCrit.D8.*` and `SGCrit.D9.*`.
+`SGCrit.Shape.LongKey`, `SGCrit.Shape.LongCol` and `SGCrit.Shape.LongThm` prove the result for every `d` with the colouring of Section 3
+of the note, where a long component of `C_n[V ∪ W]` takes the place of the regular end.
 -/

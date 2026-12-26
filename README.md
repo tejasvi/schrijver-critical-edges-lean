@@ -1,10 +1,13 @@
 # SGCrit — Lean 4 check of "Critical edges of Schrijver graphs"
 
 A Lean 4 / Mathlib formalization of the main results of the note below. **With no named input**: Theorems 1.1, 1.2 and
-1.3; the first sentence of Theorem 1.4 (for `d = 5, 6, 7` and `k > ⌊d/2⌋`, an edge of `SG(2k+d,k)` is critical if and
-only if it is interlacing) and its second sentence for `d = 5` (the interlacing edge of `SG(9,2)` joining `{1,5}` and
-`{3,7}` is not critical); Lemmas 3.1, 5.1, 6.1, 6.2 and 7.1 and Corollary 7.3; Example 2.2 and the example in `SG(12,4)`
-of Section 11. The two results from the literature that earlier versions of this record took as hypotheses, the lower
+1.3; Theorem 1.4 (i) (for `d = 5, 6, 7, 8` and `k > ⌊d/2⌋`, an edge of `SG(2k+d,k)` is critical if and only if it is
+interlacing), Theorem 1.4 (ii) for `d = 5` (the interlacing edge of `SG(9,2)` joining `{1,5}` and `{3,7}` is not critical) and
+Theorem 1.4 (iii) (for `k ≥ 6`, an edge of `SG(2k+9,k)` is critical if and only if it is interlacing, and an interlacing edge
+`VW` of `SG(19,5)` is critical if some two elements outside `V ∪ W` are consecutive); Theorem 4.2 and Corollary 4.3 (for every
+`d ≥ 1` and `k > d(d+1)/2`, an interlacing edge `VW` of `SG(2k+d,k)` is critical if no two elements outside `V ∪ W` are
+consecutive); Lemmas 3.1, 5.1, 6.1, 6.2 and 7.1 and Corollary 7.3; Example 2.2 and the example in `SG(12,4)` of Section 11.
+The two results from the literature that earlier versions of this record took as hypotheses, the lower
 bound of Lovász and Schrijver and Theorem 20 of Simonyi and Tardos, are proved here by a combinatorial argument, without
 the Borsuk–Ulam theorem. Also with no named input: the graph `XG(n,k)` of Kaiser and Stehlík has chromatic number
 `n − 2k + 2`, and every edge of it is critical (Propositions 9.13 and 9.16; cf. Theorem 1.1 of arXiv:2007.09204); and the
@@ -14,33 +17,35 @@ ordered version of Schrijver's theorem: Theorem 1.6 (the subgraph `LG(n,k)` of `
 that is, `QG(n,k) = XG(n,k)` and every edge of `QG(n,k)` is critical, except for its statement that `XG(n,k)` is a
 quadrangulation; for the graph defined in Lean by that recursion this has no named input. What is not formalized is
 listed at the end of "How the proof follows the note". The finite case checks of Theorem 1.4 (colourings, vertex lists,
-the coverage of all interlacing edges, and for its second sentence a refutation of a SAT instance, checked by a checker
+the coverage of all interlacing edges, and for part (ii) a refutation of a SAT instance, checked by a checker
 proved sound in Lean) are checked by the Lean kernel.
 
-> Tejasvi Singh Tomar, *Critical edges of Schrijver graphs* (2026), version 7. https://doi.org/10.5281/zenodo.25524986 (this DOI covers all versions of the note)
+> Tejasvi Singh Tomar, *Critical edges of Schrijver graphs* (2026), version 8. https://doi.org/10.5281/zenodo.25524986 (this DOI covers all versions of the note)
 
 Theorem, lemma and example numbers refer to that version of the note (versions 1–3 were titled *Edges at regular
 vertices of Schrijver graphs are critical*; the numbers of the theorems and of the results of Sections 1–8 are the same
-in versions 4 to 7; version 5 added Section 9, on the projective quadrangulations of Kaiser and Stehlík, version 6
+in versions 4 to 8; version 5 added Section 9, on the projective quadrangulations of Kaiser and Stehlík, version 6
 proves Theorem 1.5 there directly, with Lemma 9.10 to Proposition 9.13 new, and version 7 adds Proposition 9.16 at the
 end of Section 9 and a new Section 10, so that the remarks are Section 11 there (Section 10 in versions 5 and 6) and
-Conjecture 10.1 is Conjecture 11.1). The Lean statements were compared with the version whose `main.tex` has sha256
-`7ab635352dc850623a422d7bd12ddbda52aa18ae72da4b58a41a49a01e045570`.
+Conjecture 10.1 is Conjecture 11.1; version 8 adds Theorem 4.2 to Lemma 4.5 at the end of Section 4 and the cases `d = 8`
+and `d = 9` of Theorem 1.4, and it states Conjecture 11.1 in a weaker form). In version 8 Theorem 1.4 has three parts. In versions 4 to 7 it
+has two sentences, for `d = 5, 6, 7`; they are contained in parts (i) and (ii). The Lean files and the passages below that were
+written for these versions speak of the first and the second sentence of Theorem 1.4. The Lean statements were compared with
+the version whose `main.tex` has sha256 `1a82f19efb30753de507d097d3917b6d20b4e10ba85f05448c0078f1a714577a`.
 
-Version 10 of this record accompanies version 7 of the note, as version 9 does. It adds, with no named input (statements in
-`SGCrit/SpecL.lean`, proofs in `SGCrit/Ordered/`):
+Version 11 of this record accompanies version 8 of the note. It adds, with no named input (statements in `SGCrit/SpecM.lean`, and
+in `SGCrit/SpecI.lean` for `d = 8`; proofs in `SGCrit/Shape/`, `SGCrit/D8/` and `SGCrit/D9/`), where `d = n − 2k`:
 
-- Theorem 1.6: for `n ≥ 2k ≥ 2`, `χ(LG(n,k)) = n − 2k + 2`, and if `n` is even, the circular chromatic number of `LG(n,k)` is
-  also `n − 2k + 2`.
-- Corollary 1.7: for `k, t ≥ 1`, if the `k`-subsets of an ordered set with `t + 2k − 1` elements are coloured with `t`
-  colours, then there are disjoint sets `A` and `B` of the same colour with `A → B`.
-- Proposition 10.7 and Corollary 10.8 (1), on the vertices of `LG(n,k)` with many colours and on its local chromatic number,
-  and the lemmas of Tucker and Fan for sign vectors (Lemma 10.4, stated in `SGCrit/Ordered/Tucker.lean` and
-  `SGCrit/Ordered/Fan.lean`), which are proved by counting modulo 2, without topology.
+- Theorem 1.4 (i) for `d = 8`: for every `k ≥ 5`, an edge of `SG(2k+8,k)` is critical if and only if it is interlacing.
+- Theorem 1.4 (iii), `d = 9`: for every `k ≥ 6`, an edge of `SG(2k+9,k)` is critical if and only if it is interlacing. For `k = 5`, an interlacing
+  edge `VW` of `SG(19,5)` is critical if some two elements outside `V ∪ W` are consecutive. The other interlacing edges of
+  `SG(19,5)` are the rotations of one edge; whether they are critical is open.
+- Theorem 4.2 and Corollary 4.3, every `d ≥ 1`: if `VW` is an interlacing edge of `SG(2k+d,k)` and no two elements outside `V ∪ W` are consecutive, then `VW` is
+  critical, provided that `k > d(d+1)/2` or, more generally, that `V ∪ W` contains `d + 2` consecutive elements.
 
-The Lean files of version 9 are unchanged in version 10, except the root module `SGCrit.lean` and the axiom check. The
-statements of the earlier versions, with their hypotheses, are kept; those of versions 1–7 are described below under
-"Statements of the earlier versions".
+The Lean files of version 10 are unchanged in version 11, except the root module `SGCrit.lean`, the axiom check, and one passage of
+documentation each in `SGCrit/SpecD.lean` and `SGCrit/SpecI.lean`. The statements of the earlier versions, with their hypotheses,
+are kept; those of versions 1–7 are described below under "Statements of the earlier versions".
 
 License: Apache-2.0 (see `LICENSE`).
 
@@ -68,9 +73,9 @@ named, and the theorems are in the namespace `SGCrit.Fan` (file `SGCrit/Fan/Thms
   is interlacing.
 - **Theorem 1.3**: `thm13_all : stmt_thm13_all`: for every `k ≥ 3`, an edge of `SG(2k+4,k)` is critical if and only if it
   is interlacing.
-- **Theorem 1.4, first sentence, for `d = 5, 6, 7`**: `thm14_all_567`: for every `k > ⌊d/2⌋`, an edge of `SG(2k+d,k)` is
+- **Theorem 1.4 (i) for `d = 5, 6, 7`** (the first sentence in versions 4 to 7): `thm14_all_567`: for every `k > ⌊d/2⌋`, an edge of `SG(2k+d,k)` is
   critical if and only if it is interlacing.
-- **Theorem 1.4, second sentence, for `d = 5`**: `SGCrit.thm14_second_5` and `SGCrit.d5_edge` (version 6, stated in
+- **Theorem 1.4 (ii) for `d = 5`** (part of the second sentence in versions 4 to 7): `SGCrit.thm14_second_5` and `SGCrit.d5_edge` (version 6, stated in
   `SGCrit/SpecE.lean`): the interlacing edge of `SG(9,2)` joining `{1,5}` and `{3,7}` is not critical.
 - **Lemmas 5.1, 6.1, 6.2 and 7.1**, criticality: `lemma51_critical_all`, `lemma61_critical_all`, `lemma62_critical_all`,
   `lemmaC_all`. Their colouring parts, the colouring parts of Theorems 1.1–1.4 and Corollary 7.3 had no named input before
@@ -156,6 +161,29 @@ graphs*, J. Graph Theory 49 (2005) 257–261) and by Simonyi and Tardos, and for
 coloring theorem of Kneser graphs*, J. Combin. Theory Ser. A 118 (2011) 1062–1071).
 
 Lemmas 10.1 to 10.3 as stated in the note, Remark 10.6 and Propositions 10.9 to 10.12 are not formalized.
+
+## Critical edges for `d = 8`, `d = 9` and every `d` (version 11)
+
+All statements of this section have no named input. For an edge `VW` of `SG(n,k)` let `d = n − 2k` and `D = [n] ∖ (V ∪ W)`, a set
+with `d` elements. "Consecutive" is meant in the cycle `C_n`.
+
+- **Theorem 1.4 (i) for `d = 8`**: `SGCrit.thm14_all_8 : SGCrit.stmt_thm14_all 8`: for every `k ≥ 5`, an edge of `SG(2k+8,k)` is critical if and
+  only if it is interlacing. Colouring part: `SGCrit.thm14_colouring_8`: for every interlacing edge `VW`, the graph
+  `SG(2k+8,k) − VW` has a proper colouring with nine colours.
+- **Theorem 1.4 (iii), first sentence**: `SGCrit.d9_critical : SGCrit.stmt_from 9 6`: for every `k ≥ 6`, an edge of `SG(2k+9,k)` is critical if and
+  only if it is interlacing. Colouring part (ten colours): `SGCrit.d9_colouring`.
+- **Theorem 1.4 (iii), second sentence**: `SGCrit.d9_five_critical : SGCrit.stmt_nineteen_five`: an interlacing edge `VW` of `SG(19,5)` is critical if
+  some two elements of `D` are consecutive. Colouring part: `SGCrit.d9_five_colouring`. For the other interlacing edges of
+  `SG(19,5)`, `C_n[V ∪ W]` has eight components with one element and one with two; they are the 19 rotations of one edge. Whether
+  they are critical is open, and the record makes no statement about them.
+- **Theorem 4.2**: `SGCrit.Shape.long_critical : SGCrit.Shape.stmt_long`: if `VW` is an interlacing edge of `SG(n,k)`, no two
+  elements of `D` are consecutive, and `V ∪ W` contains `d + 2` consecutive elements, then `VW` is critical. Colouring part:
+  `SGCrit.Shape.long_colouring`.
+- **Corollary 4.3**: `SGCrit.Shape.isolated_critical : SGCrit.Shape.stmt_isolated`: for every `d ≥ 1` and every `k > d(d+1)/2`, every
+  interlacing edge `VW` of `SG(2k+d,k)` such that no two elements of `D` are consecutive is critical. Colouring part:
+  `SGCrit.Shape.isolated_colouring`.
+
+For `d = 8` and `d = 9`, that an edge which is not interlacing is not critical is [ST20, Theorem 20] (`ST20_all` above).
 
 ## Statements of the earlier versions
 
@@ -316,7 +344,7 @@ condition on the components where it applies) is covered, up to rotation. The co
 cycle, one for `d = 6` by the map of Lemma 7.1, and the others by a search written for this record; the kernel checks
 all of them.
 
-`#print axioms` reports at most `propext`, `Classical.choice` and `Quot.sound` for each of the 137 declarations listed in
+`#print axioms` reports at most `propext`, `Classical.choice` and `Quot.sound` for each of the 179 declarations listed in
 `AxiomsCheck/SGCritAxioms.lean`, which include the main theorems of all versions.
 
 ### Theorem 1.4, second sentence, for `d = 5` (version 6)
@@ -609,6 +637,32 @@ Theorem 1.6 and Corollary 1.7 (new in version 10), following Section 10 of versi
   parts of Corollary 10.8 are deduced from Proposition 10.7 as in the paper of Simonyi and Tardos.
 - `SGCrit/Ordered/Ramsey.lean`: Corollary 1.7, with the increasing bijection from `{1, …, n}` to the given set.
 
+Critical edges for `d = 8`, `d = 9` and every `d` (new in version 11), following Sections 4 and 8 of version 8 of the note:
+
+- `SGCrit/Shape/Word.lean`: an interlacing edge of `SG(2k+d,k)` is described, up to rotation, by a word of `d` natural numbers with
+  sum `2k`: the sizes of the components of `C_n[V ∪ W]`, with an entry `0` inside a run of elements of `D`. This is the shape
+  `(s; r)` of Section 7 of the note, written as one sequence. The contraction lemma subtracts `2` from an entry `≥ 3`.
+- `SGCrit/Shape/Star.lean`: certificates for colourings. A certificate consists of a word and, for every colour, a centre (a
+  position) and a list of exceptions (vertices). The colour class consists of the vertices that contain the centre and meet all
+  exceptions, and of the exceptions. For every position one number says, by its binary digits, which vertices contain it, so that
+  a class is checked with bitwise operations. A certificate that passes the check gives a proper colouring (`good_of_scert`).
+- `SGCrit/Shape/Table.lean`: these numbers by a recursion in `n` and `k`, used for `d = 9`, where the largest graph, `SG(25,8)`,
+  has 35750 vertices.
+- `SGCrit/Shape/Cover.lean` and `SGCrit/Shape/Zero.lean`: from finitely many words to all `k`, the colouring form of Corollary 7.3 for
+  words. For `d = 8` the lowest level is `k = 5`. For `d = 9` it is `k = 6`: a word with sum `12`, an entry `0` and an entry `≥ 3`
+  contracts to a word with sum `10` and an entry `0`, and these are good; the words with sum `12` and positive entries are checked
+  directly.
+- `SGCrit/D8/` and `SGCrit/D9/`: the data, with 596 certificates for the graphs `SG(2k+8,k)`, `2 ≤ k ≤ 7`, and 1306 certificates for
+  the graphs `SG(2k+9,k)`, `1 ≤ k ≤ 8`. The kernel checks all of them (`decide +kernel`), and that every word that is needed lies
+  above a rotated or reversed certified word: for `d = 8` all 19448 words with eight entries and sum `10`, and those with entries at
+  most `2` and sum `12` or `14`; for `d = 9` the 19448 words with nine entries, first entry `0` and sum `10`, the 165 words with
+  positive entries and sum `12`, and those with entries at most `2` and sum `12`, `14` or `16`. If all entries are `2`, the edge has a
+  regular end, and Theorem 1.1 applies. The certificates were made from the colourings in the ancillary files of the note, which were
+  found with a SAT solver; the proof does not depend on the solver.
+- `SGCrit/Shape/LongKey.lean`, `SGCrit/Shape/LongCol.lean` and `SGCrit/Shape/LongThm.lean`: the result for every `d`. The colouring is the one
+  of Section 3 of the note, with a long component of `C_n[V ∪ W]` in place of the regular end; only the key lemma has a new proof
+  (`LEdge.key`), and the rest repeats `SGCrit/Special.lean` and `SGCrit/Colouring.lean`.
+
 Combinatorial proofs of Schrijver's theorem were given by Ziegler and, from Tucker's lemma, by Meunier (cited above); the
 labelling used here is similar to Meunier's, as explained in Section 10 of the note. For another proof of an octahedral
 Tucker lemma in Lean see the work of J. P. Traverso Gianini cited above.
@@ -626,7 +680,8 @@ of Simonyi and Tardos, the conclusion drawn from the vertices `U` (that neither 
 no basic colouring works for this edge), the remark on the second hypothesis of Lemma 5.1, and the vertices `S*` and
 `U_a`; and the computations reported in the abstract and in Section 11 (the `SG(18,6)` example, the checks for `n ≤ 27`,
 the SAT runs, and the colouring of `SG(12,4) − VW` found by a SAT solver); Corollary 7.4 (the reformulation of
-Conjecture 1 of Simonyi and Tardos) and Conjecture 11.1; the second sentence of Theorem 1.4 for `d = 6, 7` (for `k = 3`
+Conjecture 1 of Simonyi and Tardos) and Conjecture 11.1; Theorem 4.4, a more general form of Theorem 4.2, and Lemma 4.5; for `d = 9`, whether the remaining interlacing edges of `SG(19,5)` are
+critical (this is open); Theorem 1.4 (ii) for `d = 6, 7` (for `k = 3`
 some interlacing edge of `SG(12,3)`, respectively `SG(13,3)`, is not critical), which rests on unsatisfiable SAT
 instances whose LRAT proofs were checked with `lrat-check` outside Lean (ancillary files of the note); and, in Section
 9, Lemma 9.8 (the named input `KSRecEq`; in the forms of versions 6 and 7 only one direction, `KSRec`; the lower bound
@@ -637,11 +692,11 @@ proof). None of these is used in the proofs of the colouring parts.
 ## Building
 
 Lean `v4.35.0` (`lean/lean-toolchain`) and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`.
-The recorded build did not use `lake`: it compiled each of the 236 Lean files directly with `lean`, in the
+The recorded build did not use `lake`: it compiled each of the 315 Lean files directly with `lean`, in the
 dependency order of `lean/BUILD_ORDER.txt` (waves of files compiled in parallel, each file importing only files of
 earlier waves), from an empty object directory and against a prebuilt Mathlib at that commit, with no errors and no
 warnings; the only compiler output is that of the axiom check (compiler output in `build_final/`). The build ran in
-two consecutive parts that continued the same object directory (waves 1–82 and the rest). The finite checks
+two consecutive parts that continued the same object directory (waves 1–98 and the rest). The finite checks
 of Theorem 1.4 run in the kernel, so the data modules take from a few seconds to about two minutes each, and up to
 about 15 GB of memory. Five declarations of `SGCrit/SixC.lean` and `SGCrit/SixD.lean` (Theorem 1.3, unchanged since
 version 3 of this record) raise the elaboration limit with `set_option maxHeartbeats`; no other `set_option` occurs.
@@ -671,14 +726,17 @@ without an edge), with the responses `audits/AUDIT_8A_RESPONSE.md`, `audits/AUDI
 `audits/AUDIT_8C_RESPONSE.md`; they compared the Lean files with version 5 of the note, and the follow-up in
 `audits/AUDIT_8C.md` with version 6. The new modules of version 9 were reviewed in `audits/AUDIT_9A.md` (response
 `audits/AUDIT_9A_RESPONSE.md`), and those of version 10 in `audits/AUDIT_10A.md` (response
-`audits/AUDIT_10A_RESPONSE.md`). The audit reports of versions 5 to 10 refer to the Lean tree, the build records and the
+`audits/AUDIT_10A_RESPONSE.md`). The new parts of version 11 were reviewed in `audits/AUDIT_11A.md` (Theorem 1.4 (i) for `d = 8`, Theorem 4.2
+and Corollary 4.3; response `audits/AUDIT_11A_RESPONSE.md`) and `audits/AUDIT_11B.md` (Theorem 1.4 (iii); response
+`audits/AUDIT_11B_RESPONSE.md`); they compared the Lean files with version 7 of the note and with the proofs that are now in version 8.
+The audit reports of versions 5 to 11 refer to the Lean tree, the build records and the
 working log of the record by neutral descriptions, and two side remarks on the literature are left out of
 `audits/AUDIT_8B.md`; the findings and verdicts are unchanged.
 
 ## Versions
 
 Record versions 1–4 accompany versions 1–3 of the note, version 5 accompanies version 4, versions 6 and 7 accompany
-version 5, version 8 accompanies version 6, and versions 9 and 10 accompany version 7. Version 1 has Theorem 1.1. Version 2
+version 5, version 8 accompanies version 6, versions 9 and 10 accompany version 7, and version 11 accompanies version 8. Version 1 has Theorem 1.1. Version 2
 added Section 5 of the note (Theorem 1.2 and Lemma 5.1), version 3 Section 6 (Theorem 1.3 and Lemmas 6.1 and 6.2).
 Version 4 derived the two named inputs of versions 1–3 from the Borsuk graph bound, and added Lemma 6.1 for any number
 of colours, Lemma 6.2 in general position and the example in `SG(12,4)`. Version 5 added Section 7 (the contraction
@@ -687,7 +745,8 @@ sentence of Theorem 1.4 for `d = 5`. Version 7 added the definitions of [KS2] an
 note. Version 8 proved, with no named input, the results that versions 4–7 derive from the Borsuk graph bound, and
 Proposition 9.13, and it proved the equality of Theorem 1.5 from the recursion alone. Version 9 added Proposition 9.16 and,
 with it, that every edge of `XG(n,k)` is critical. Version 10 added Theorem 1.6, Corollary 1.7, Proposition 10.7 and
-Corollary 10.8. In versions 5 to 10 the Lean files of the version before are unchanged, except the root module, the axiom
+Corollary 10.8. Version 11 added the cases `d = 8` and `d = 9` of Theorem 1.4, and Theorem 4.2 and Corollary 4.3. In
+versions 5 to 11 the Lean files of the version before are unchanged, except the root module, the axiom
 check and documentation strings.
 
 ## Acknowledgement

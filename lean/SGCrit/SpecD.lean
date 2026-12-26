@@ -19,7 +19,8 @@ finitely many explicit colourings.
 * `stmt_thm14_BU d`: Theorem 1.4, first sentence, for this `d`, with the Borsuk graph bound as the only named input.
 
 They are proved for `d = 5, 6, 7` (`thm14_colouring_5`, `_6`, `_7` and `thm14_BU_5`, `_6`, `_7`;
-`thm14_colouring_567` and `thm14_BU_567` collect the three), and `stmt_cor73` is proved as `cor73`. The finite
+`thm14_colouring_567` and `thm14_BU_567` collect the three), and `stmt_cor73` is proved as `cor73`. Record version 11 also
+proves `stmt_thm14_colouring 8` (`thm14_colouring_8`, `SGCrit.D8Thm`); the rest of this paragraph is about `d = 5, 6, 7`. The finite
 checks are organised differently from Section 8 of the note: at the level `k = K` the Lean proof checks a colouring
 for every interlacing edge with `0 ∈ V` (for `d = 6, 7`, for one edge in each rotation class), instead of colouring a
 few shapes and covering the others by Corollary 7.2 from lower levels. Corollary 7.2 is used only inside the
