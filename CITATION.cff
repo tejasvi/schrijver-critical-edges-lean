@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this formalization, please cite it as below."
 title: "SGCrit: a Lean 4 check of \"Critical edges of Schrijver graphs\""
-version: "9"
+version: "10"
 authors:
   - family-names: "Tomar"
     given-names: "Tejasvi Singh"

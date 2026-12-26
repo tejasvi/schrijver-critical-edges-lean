@@ -7,13 +7,15 @@ only if it is interlacing) and its second sentence for `d = 5` (the interlacing 
 of Section 11. The two results from the literature that earlier versions of this record took as hypotheses, the lower
 bound of Lovász and Schrijver and Theorem 20 of Simonyi and Tardos, are proved here by a combinatorial argument, without
 the Borsuk–Ulam theorem. Also with no named input: the graph `XG(n,k)` of Kaiser and Stehlík has chromatic number
-`n − 2k + 2`, and every edge of it is critical (Propositions 9.13 and 9.16; cf. Theorem 1.1 of arXiv:2007.09204). **With
-one named input**, the recursion of Kaiser and Stehlík for the labels of `QG(n,k)` (Lemma 9.8): Theorem 1.5, that is,
-`QG(n,k) = XG(n,k)` and every edge of `QG(n,k)` is critical, except for its statement that `XG(n,k)` is a
-quadrangulation; for the graph defined in Lean by that recursion this has no named input. Section 10 of the note
-(Theorem 1.6 and Corollary 1.7, on an ordered version of Schrijver's theorem) is not formalized. The finite case checks
-of Theorem 1.4 (colourings, vertex lists, the coverage of all interlacing edges, and for its second sentence a
-refutation of a SAT instance, checked by a checker proved sound in Lean) are checked by the Lean kernel.
+`n − 2k + 2`, and every edge of it is critical (Propositions 9.13 and 9.16; cf. Theorem 1.1 of arXiv:2007.09204); and the
+ordered version of Schrijver's theorem: Theorem 1.6 (the subgraph `LG(n,k)` of `SG(n,k)` has chromatic number
+`n − 2k + 2`, and for even `n` also circular chromatic number `n − 2k + 2`), Corollary 1.7, Proposition 10.7 and Corollary
+10.8. **With one named input**, the recursion of Kaiser and Stehlík for the labels of `QG(n,k)` (Lemma 9.8): Theorem 1.5,
+that is, `QG(n,k) = XG(n,k)` and every edge of `QG(n,k)` is critical, except for its statement that `XG(n,k)` is a
+quadrangulation; for the graph defined in Lean by that recursion this has no named input. What is not formalized is
+listed at the end of "How the proof follows the note". The finite case checks of Theorem 1.4 (colourings, vertex lists,
+the coverage of all interlacing edges, and for its second sentence a refutation of a SAT instance, checked by a checker
+proved sound in Lean) are checked by the Lean kernel.
 
 > Tejasvi Singh Tomar, *Critical edges of Schrijver graphs* (2026), version 7. https://doi.org/10.5281/zenodo.25524986 (this DOI covers all versions of the note)
 
@@ -25,18 +27,20 @@ end of Section 9 and a new Section 10, so that the remarks are Section 11 there 
 Conjecture 10.1 is Conjecture 11.1). The Lean statements were compared with the version whose `main.tex` has sha256
 `7ab635352dc850623a422d7bd12ddbda52aa18ae72da4b58a41a49a01e045570`.
 
-Version 9 of this record accompanies version 7 of the note. It adds the lower bound `χ(XG(n,k)) ≥ n − 2k + 2` with no
-named input, proved by counting modulo 2, without topology (`SGCrit/QGXG/Low/`; the credits are given under "How the
-proof follows the note"). With the colouring of version 8 (Proposition 9.13) this gives:
+Version 10 of this record accompanies version 7 of the note, as version 9 does. It adds, with no named input (statements in
+`SGCrit/SpecL.lean`, proofs in `SGCrit/Ordered/`):
 
-- `χ(XG(n,k)) = n − 2k + 2`, and every edge of `XG(n,k)` is critical, with no named input (`SGCrit/SpecK.lean`).
-- Theorem 1.5, except for its statement on the quadrangulation, has one named input, the recursion of Lemma 9.8. In version 8
-  the statement that every edge of `QG(n,k)` is critical had the lower bound for its chromatic number as a second one.
+- Theorem 1.6: for `n ≥ 2k ≥ 2`, `χ(LG(n,k)) = n − 2k + 2`, and if `n` is even, the circular chromatic number of `LG(n,k)` is
+  also `n − 2k + 2`.
+- Corollary 1.7: for `k, t ≥ 1`, if the `k`-subsets of an ordered set with `t + 2k − 1` elements are coloured with `t`
+  colours, then there are disjoint sets `A` and `B` of the same colour with `A → B`.
+- Proposition 10.7 and Corollary 10.8 (1), on the vertices of `LG(n,k)` with many colours and on its local chromatic number,
+  and the lemmas of Tucker and Fan for sign vectors (Lemma 10.4, stated in `SGCrit/Ordered/Tucker.lean` and
+  `SGCrit/Ordered/Fan.lean`), which are proved by counting modulo 2, without topology.
 
-The Lean files of version 8 are unchanged in version 9, except the root module `SGCrit.lean`, the axiom check and the
-documentation strings of the statement files `SpecF`, `SpecG`, `SpecH`, `SpecI` and `SpecJ` (which now point to the new
-statements or use the new section numbers). The statements of the earlier versions, with their hypotheses, are kept;
-they are described below under "Statements of the earlier versions".
+The Lean files of version 9 are unchanged in version 10, except the root module `SGCrit.lean` and the axiom check. The
+statements of the earlier versions, with their hypotheses, are kept; those of versions 1–7 are described below under
+"Statements of the earlier versions".
 
 License: Apache-2.0 (see `LICENSE`).
 
@@ -114,6 +118,44 @@ The statement of Theorem 1.5 that `XG(n,k)` is a quadrangulation of `RP^{n−2k}
 
 [KS17] is T. Kaiser and M. Stehlík, *Schrijver graphs and projective quadrangulations*, arXiv:1604.01582; [KS2] is T.
 Kaiser and M. Stehlík, *Edge-critical subgraphs of Schrijver graphs II: The general case*, arXiv:2007.09204v1.
+
+## Theorem 1.6 and Corollary 1.7 (version 10)
+
+The statements are in `SGCrit/SpecL.lean`, the proofs in the namespace `SGCrit.Ordered` (`SGCrit/Ordered/`). They have no
+named input. As in Section 9, the vertices are subsets of `[n] = {1, …, n}` (`SGCrit.QGXG.Vtx`, in `SGCrit/SpecF.lean`): the
+vertices of `LG(n,k)` are those of `SG(n,k)`.
+
+- **The relation** `Arrow A B`, written `A → B` in the note, for finite subsets `A` and `B` of a linear order: `A` and `B` are
+  disjoint; some element of `A` is smaller than all elements of `B`; and if `b < b'` are elements of `B` with no element of
+  `A ∪ B` strictly between them, then `b` is larger than all elements of `A`. In the graph `LG n k`, `A` and `B` are adjacent
+  if `A → B` or `B → A`.
+- **Theorem 1.6**: `thm16 : stmt_thm16`, which consists of
+  - the first statement, `lg_chromatic : stmt_lg_chromatic`: `χ(LG(n,k)) = n − 2k + 2` for all `n ≥ 2k ≥ 2`. The lower bound is
+    `lg_not_colorable`; the upper bound is the colouring by the largest element (`colorable_of_disjoint`);
+  - the second statement, `lg_circular : stmt_lg_circular`: if `n` is even, then `n − 2k + 2` is also the circular chromatic
+    number of `LG(n,k)`, that is, the least real number `r` for which there is a map `f` from the vertices to `[0, r)` with
+    `1 ≤ |f(u) − f(v)| ≤ r − 1` for every edge `uv` (`IsCircular`; this is the definition in the note).
+- **Corollary 1.7**: `cor17 : stmt_cor17`: let `S` be a set of `t + 2k − 1` elements of a linear order, `k, t ≥ 1`, and let its
+  `k`-subsets be coloured with `t` colours. Then there are disjoint `k`-subsets `A` and `B` of `S` of the same colour with
+  `A → B`.
+- **Proposition 10.7**: `lg_zigzag : stmt_lg_zigzag`: with `t = n − 2k + 2`, for every proper colouring of `LG(n,k)` there are
+  vertices `w_1, …, w_t` with increasing colours such that `w_i` and `w_j` are adjacent whenever `i − j` is odd.
+- **Corollary 10.8**: part (1) is `lg_local : stmt_lg_local`: for every proper colouring some vertex and its neighbours have at
+  least `⌈t/2⌉ + 1` colours, so the local chromatic number of `LG(n,k)` is at least `⌈t/2⌉ + 1`; part (2) is `lg_circular`.
+- **The lemmas of Tucker and Fan** (Lemma 10.4), stated in `SGCrit/Ordered/Tucker.lean` and `SGCrit/Ordered/Fan.lean`: `tucker_int`
+  and `fan_int`, for labels `±1, …, ±m`; `tucker` and `fan` are the forms for labels that are given by a sign and a number.
+
+For `k = 2` the first statement of Theorem 1.6 and Corollary 1.7 are Lemma 3.7 and Theorem 2.11 of J. Barát, A. Gyárfás and G.
+Tóth, *Monochromatic spanning trees and matchings in ordered complete graphs*, J. Graph Theory 105 (2024) 523–541 (numbered
+as in arXiv:2210.10135v2). For the Kneser graphs `KG(n,k)`, Proposition 10.7 is due to K. Fan (*Evenly distributed subsets of
+S^n and a combinatorial application*, Pacific J. Math. 98 (1982) 323–325); for `SG(n,k)` it is a case of the zig-zag theorem of
+G. Simonyi and G. Tardos (*Local chromatic number, Ky Fan's theorem, and circular colorings*, Combinatorica 26 (2006)
+587–626), who also proved the bound for the local chromatic number. For `KG(n,k)` and `SG(n,k)` with even `n` the circular
+chromatic number was determined by F. Meunier (*A topological lower bound for the circular chromatic number of Schrijver
+graphs*, J. Graph Theory 49 (2005) 257–261) and by Simonyi and Tardos, and for `KG(n,k)` with any `n` by P.-A. Chen (*A new
+coloring theorem of Kneser graphs*, J. Combin. Theory Ser. A 118 (2011) 1062–1071).
+
+Lemmas 10.1 to 10.3 as stated in the note, Remark 10.6 and Propositions 10.9 to 10.12 are not formalized.
 
 ## Statements of the earlier versions
 
@@ -274,7 +316,7 @@ condition on the components where it applies) is covered, up to rotation. The co
 cycle, one for `d = 6` by the map of Lemma 7.1, and the others by a search written for this record; the kernel checks
 all of them.
 
-`#print axioms` reports at most `propext`, `Classical.choice` and `Quot.sound` for each of the 119 declarations listed in
+`#print axioms` reports at most `propext`, `Classical.choice` and `Quot.sound` for each of the 137 declarations listed in
 `AxiomsCheck/SGCritAxioms.lean`, which include the main theorems of all versions.
 
 ### Theorem 1.4, second sentence, for `d = 5` (version 6)
@@ -544,31 +586,62 @@ direct and uses the same method, with the same change of signs: the chains `H(n,
 follow the recursion of the complexes of [KS17, Section 4], but the collar is subdivided in another order, so their simplices
 need not be faces of these complexes. In [KS17] the lower bound for `χ(QG(n,k))` is proved by topology.
 
+Theorem 1.6 and Corollary 1.7 (new in version 10), following Section 10 of version 7 of the note:
+
+- `SGCrit/Ordered/Tucker.lean`: Tucker's combinatorial lemma for sign vectors (A. W. Tucker 1946; see Matoušek and Ziegler,
+  cited above), by Ky Fan's counting argument modulo 2 (Ann. of Math. 56 (1952) 431–437). The maximal chains of sign vectors on
+  `m + 1` coordinates with sign `+` at the last coordinate arise from the chains on `m` coordinates by a prism and a cone
+  (`HT`, `HT_bd`), and the others from these by changing all signs. This uses the functions on lists of
+  `SGCrit/QGXG/Low/Cochain.lean`; the counting step is the one of version 9 (`sg_dd`). The number of the counted chains is odd
+  (`ZT_sg`).
+- `SGCrit/Ordered/Fan.lean`: Fan's combinatorial lemma for sign vectors: the members of a counted chain have different numbers,
+  and their signs alternate in the order of the numbers (`Pr_sorted`).
+- `SGCrit/Ordered/Word.lean`: the blocks of a sign vector, read from the left: its first sign and the first positions of its
+  blocks. If `X ≤ Y` have different first signs, then `Y` has more blocks than `X` at every position from the first sign of `X`
+  on (`more_blocks`). `arrow_vs` is Lemma 10.3 for the sets that the proof uses: `v(X)` consists of the first elements of the
+  blocks `1, 3, …, 2k − 1` of `X`.
+- `SGCrit/Ordered/Bound.lean`: the labelling of the note (`fs`, `lab`), Lemma 10.5 (`lab_ok`), the two bounds, and the first
+  statement of Theorem 1.6. The note works with a graph `LP(n,k)` that is slightly larger than `LG(n,k)` and removes its
+  isolated vertices (Lemmas 10.1 and 10.2); here `v(X)` and `v(Y)` are shown to be vertices of `SG(n,k)` whenever they are
+  compared (`isV_vs`).
+- `SGCrit/Ordered/Zigzag.lean`: Proposition 10.7, from Fan's lemma and the labelling, and Corollary 10.8 (1).
+- `SGCrit/Ordered/Circular.lean`: the second statement of Theorem 1.6, from Proposition 10.7 for the colouring `v ↦ ⌊f(v)⌋`. Both
+  parts of Corollary 10.8 are deduced from Proposition 10.7 as in the paper of Simonyi and Tardos.
+- `SGCrit/Ordered/Ramsey.lean`: Corollary 1.7, with the increasing bijection from `{1, …, n}` to the given set.
+
+Combinatorial proofs of Schrijver's theorem were given by Ziegler and, from Tucker's lemma, by Meunier (cited above); the
+labelling used here is similar to Meunier's, as explained in Section 10 of the note. For another proof of an octahedral
+Tucker lemma in Lean see the work of J. P. Traverso Gianini cited above.
+
 Not formalised: Remark 4.1 (at the end of Section 4); the remark after the proof of Theorem 1.3 (the case `k = 2`, by
 [ST20, Theorem 26]); [ST20, Proposition 13], the Borsuk–Ulam theorem in the form of the hypothesis `BorsukGraphBound` of
 version 4 (no longer used by the main results); [ST20, Lemmas 14 and 16 and Propositions 15 and 17] as separate
-statements (they are weaker forms of Lemma 18 and Proposition 19); Section 10 (the ordered version of Schrijver's
-theorem, with Theorem 1.6 and Corollary 1.7); in Section 11, the discussion of the basic colouring by maxima, and, in
-the paragraph "Interlacing edges", the status of Conjecture 1 of Simonyi and Tardos, the conclusion drawn from the
-vertices `U` (that neither `X` nor `Y` can be recoloured, so that no basic colouring works for this edge), the remark on
-the second hypothesis of Lemma 5.1, and the vertices `S*` and `U_a`; and the computations reported in the abstract and
-in Section 11 (the `SG(18,6)` example, the checks for `n ≤ 27`, the SAT runs, and the colouring of `SG(12,4) − VW` found
-by a SAT solver); Corollary 7.4 (the reformulation of Conjecture 1 of Simonyi and Tardos) and Conjecture 11.1; the
-second sentence of Theorem 1.4 for `d = 6, 7` (for `k = 3` some interlacing edge of `SG(12,3)`, respectively `SG(13,3)`,
-is not critical), which rests on unsatisfiable SAT instances whose LRAT proofs were checked with `lrat-check` outside
-Lean (ancillary files of the note); and, in Section 9, Lemma 9.8 (the named input `KSRecEq`; in the forms of versions 6
-and 7 only one direction, `KSRec`; the lower bound for `χ(QG(n,k))`, [KS17, Theorem 1], follows from it in version 9, by
-`thm15_all`), the statement that `XG(n,k)` is a quadrangulation of `RP^{n−2k}`, and Remarks 9.14 and 9.15 (the computer
-checks of Remark 9.15 are not used in the proof). None of these is used in the proofs of the colouring parts.
+statements (they are weaker forms of Lemma 18 and Proposition 19); the remark after Corollary 1.7 that the number
+`t + 2k − 1` is best possible; in Section 10, the unnumbered statements at its beginning (the form of the word of
+`A ∪ B`, the cases `k ≤ 2` and `n ≤ 2k + 1`), Lemmas 10.1 and 10.2, Lemma 10.3 for other choices of one element from
+each block, Remark 10.6, the remark after Corollary 10.8 that the condition on `n` cannot be dropped (for `k ≥ 2` the
+graph `LG(2k+1,k)` is a cycle with circular chromatic number `2 + 1/k`), and Propositions 10.9 to 10.12; in Section 11,
+the discussion of the basic colouring by maxima, and, in the paragraph "Interlacing edges", the status of Conjecture 1
+of Simonyi and Tardos, the conclusion drawn from the vertices `U` (that neither `X` nor `Y` can be recoloured, so that
+no basic colouring works for this edge), the remark on the second hypothesis of Lemma 5.1, and the vertices `S*` and
+`U_a`; and the computations reported in the abstract and in Section 11 (the `SG(18,6)` example, the checks for `n ≤ 27`,
+the SAT runs, and the colouring of `SG(12,4) − VW` found by a SAT solver); Corollary 7.4 (the reformulation of
+Conjecture 1 of Simonyi and Tardos) and Conjecture 11.1; the second sentence of Theorem 1.4 for `d = 6, 7` (for `k = 3`
+some interlacing edge of `SG(12,3)`, respectively `SG(13,3)`, is not critical), which rests on unsatisfiable SAT
+instances whose LRAT proofs were checked with `lrat-check` outside Lean (ancillary files of the note); and, in Section
+9, Lemma 9.8 (the named input `KSRecEq`; in the forms of versions 6 and 7 only one direction, `KSRec`; the lower bound
+for `χ(QG(n,k))`, [KS17, Theorem 1], follows from it in version 9, by `thm15_all`), the statement that `XG(n,k)` is a
+quadrangulation of `RP^{n−2k}`, and Remarks 9.14 and 9.15 (the computer checks of Remark 9.15 are not used in the
+proof). None of these is used in the proofs of the colouring parts.
 
 ## Building
 
 Lean `v4.35.0` (`lean/lean-toolchain`) and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`.
-The recorded build did not use `lake`: it compiled each of the 228 Lean files directly with `lean`, in the
+The recorded build did not use `lake`: it compiled each of the 236 Lean files directly with `lean`, in the
 dependency order of `lean/BUILD_ORDER.txt` (waves of files compiled in parallel, each file importing only files of
 earlier waves), from an empty object directory and against a prebuilt Mathlib at that commit, with no errors and no
 warnings; the only compiler output is that of the axiom check (compiler output in `build_final/`). The build ran in
-two consecutive parts that continued the same object directory (waves 1–51 and the rest). The finite checks
+two consecutive parts that continued the same object directory (waves 1–82 and the rest). The finite checks
 of Theorem 1.4 run in the kernel, so the data modules take from a few seconds to about two minutes each, and up to
 about 15 GB of memory. Five declarations of `SGCrit/SixC.lean` and `SGCrit/SixD.lean` (Theorem 1.3, unchanged since
 version 3 of this record) raise the elaboration limit with `set_option maxHeartbeats`; no other `set_option` occurs.
@@ -597,23 +670,25 @@ inclusions of the recursion checked against the text of [KS17]) and `audits/AUDI
 without an edge), with the responses `audits/AUDIT_8A_RESPONSE.md`, `audits/AUDIT_8B_RESPONSE.md` and
 `audits/AUDIT_8C_RESPONSE.md`; they compared the Lean files with version 5 of the note, and the follow-up in
 `audits/AUDIT_8C.md` with version 6. The new modules of version 9 were reviewed in `audits/AUDIT_9A.md` (response
-`audits/AUDIT_9A_RESPONSE.md`). The audit reports of versions 5 to 9 refer to the Lean tree, the build records and the
+`audits/AUDIT_9A_RESPONSE.md`), and those of version 10 in `audits/AUDIT_10A.md` (response
+`audits/AUDIT_10A_RESPONSE.md`). The audit reports of versions 5 to 10 refer to the Lean tree, the build records and the
 working log of the record by neutral descriptions, and two side remarks on the literature are left out of
 `audits/AUDIT_8B.md`; the findings and verdicts are unchanged.
 
 ## Versions
 
 Record versions 1–4 accompany versions 1–3 of the note, version 5 accompanies version 4, versions 6 and 7 accompany
-version 5, version 8 accompanies version 6, and version 9 accompanies version 7. Version 1 has Theorem 1.1. Version 2
+version 5, version 8 accompanies version 6, and versions 9 and 10 accompany version 7. Version 1 has Theorem 1.1. Version 2
 added Section 5 of the note (Theorem 1.2 and Lemma 5.1), version 3 Section 6 (Theorem 1.3 and Lemmas 6.1 and 6.2).
 Version 4 derived the two named inputs of versions 1–3 from the Borsuk graph bound, and added Lemma 6.1 for any number
 of colours, Lemma 6.2 in general position and the example in `SG(12,4)`. Version 5 added Section 7 (the contraction
 lemma) and the first sentence of Theorem 1.4 for `d = 5, 6, 7`. Version 6 added Theorem 1.5 of Section 9 and the second
 sentence of Theorem 1.4 for `d = 5`. Version 7 added the definitions of [KS2] and their identification with those of the
 note. Version 8 proved, with no named input, the results that versions 4–7 derive from the Borsuk graph bound, and
-Proposition 9.13, and it proved the equality of Theorem 1.5 from the recursion alone. Version 9 added Proposition 9.16.
-In versions 5 to 9 the Lean files of the version before are unchanged, except the root module, the axiom check and
-documentation strings.
+Proposition 9.13, and it proved the equality of Theorem 1.5 from the recursion alone. Version 9 added Proposition 9.16 and,
+with it, that every edge of `XG(n,k)` is critical. Version 10 added Theorem 1.6, Corollary 1.7, Proposition 10.7 and
+Corollary 10.8. In versions 5 to 10 the Lean files of the version before are unchanged, except the root module, the axiom
+check and documentation strings.
 
 ## Acknowledgement
 

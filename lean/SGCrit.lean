@@ -14,6 +14,8 @@ import SGCrit.QGXG.Thm15Rec
 import SGCrit.QGXG.Crit
 import SGCrit.QGXG.CritAll
 import SGCrit.Fan.Thms
+import SGCrit.Ordered.Ramsey
+import SGCrit.Ordered.Circular
 
 /-!
 # Critical edges of Schrijver graphs
@@ -89,7 +91,7 @@ of `XG(n,k)` without an edge with `n - 2k + 1` colours (Proposition 9.13; cf. [K
 recursion and the lower bound `χ(QG(n,k)) ≥ n - 2k + 2` ([KS17, Theorem 1]) (`SGCrit.QGXG.qg_critical_rec`).
 
 Record version 9 accompanies version 7 of the note, which adds Proposition 9.16 and a new Section 10 (an ordered version of
-Schrijver's theorem: Theorem 1.6 and Corollary 1.7, not formalized here); the remarks are Section 11 there.
+Schrijver's theorem, with Theorem 1.6 and Corollary 1.7); the remarks are Section 11 there.
 `SGCrit.QGXG.Low.*` proves the lower bound `χ(XG(n,k)) ≥ n - 2k + 2`
 (Proposition 9.16) with no named input, by counting modulo 2 along the recursion of Kaiser and Stehlík: `SGCrit.QGXG.Low.Rec`
 and `SGCrit.QGXG.Low.Bd` define the chains and compute their boundary, and `SGCrit.QGXG.Low.Sign` has the counting step of
@@ -99,4 +101,16 @@ the graph as defined in [KS2], `SGCrit.QGXG.xgks_all`), and Theorem 1.5, without
 recursion of Lemma 9.8 as its only named input (`SGCrit.QGXG.thm15_all`). The statements are in `SGCrit.SpecK`, their proofs in
 `SGCrit.QGXG.CritAll`. The recursion itself and the statement that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` are not proved
 here.
+
+Record version 10 also accompanies version 7 of the note. It adds, with no named input, Theorem 1.6 (`SGCrit.Ordered.thm16`): for
+`n ≥ 2k ≥ 2` the graph `LG(n,k)` has chromatic number `n - 2k + 2` (`SGCrit.Ordered.lg_chromatic`), and for even `n` also circular
+chromatic number `n - 2k + 2` (`SGCrit.Ordered.lg_circular`); Corollary 1.7 (`SGCrit.Ordered.cor17`); and, from Section 10,
+Proposition 10.7 (`SGCrit.Ordered.lg_zigzag`) and Corollary 10.8 (1) (`SGCrit.Ordered.lg_local`). The statements are in
+`SGCrit.SpecL`. `SGCrit.Ordered.Tucker` and `SGCrit.Ordered.Fan` prove the combinatorial lemmas of Tucker and Fan for sign vectors,
+Lemma 10.4 (`SGCrit.Ordered.tucker_int`, `SGCrit.Ordered.fan_int`), by counting modulo 2 with the functions on lists of
+`SGCrit.QGXG.Low.Cochain` and the sign count of `SGCrit.QGXG.Low.Sign`; `SGCrit.Ordered.Word` proves the case of Lemma 10.3 in
+which `A` and `B` consist of the first elements of the blocks (`SGCrit.Ordered.arrow_vs`); `SGCrit.Ordered.Bound` proves Lemma 10.5
+(`SGCrit.Ordered.lab_ok`) and the first statement of Theorem 1.6, `SGCrit.Ordered.Zigzag` Proposition 10.7 and Corollary 10.8 (1),
+`SGCrit.Ordered.Circular` the second statement of Theorem 1.6, and `SGCrit.Ordered.Ramsey` Corollary 1.7. Lemmas 10.1 to 10.3 as
+stated in the note, Remark 10.6 and Propositions 10.9 to 10.12 are not formalized.
 -/
