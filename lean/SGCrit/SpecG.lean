@@ -16,7 +16,8 @@ with the definitions of Kaiser and Stehlík [KS2, Sections 2 and 3] as they are 
   [KS2, Theorem 1.1] (about `XGks n k`).
 
 Proved in `SGCrit.QGXG.Thm15KS2` (`xg_eq`, `thm15_ks2`). `SGCrit.SpecH` states the same equality without the named inputs
-[KS17, Theorem 1] and [KS2, Theorem 1.1], from the recursion with its inclusions in both directions (`KSRecEq`).
+[KS17, Theorem 1] and [KS2, Theorem 1.1], from the recursion with its inclusions in both directions (`KSRecEq`), and `SGCrit.SpecK`
+states the chromatic number and the critical edges of `XGks n k` with no named input (cf. [KS2, Theorem 1.1]).
 -/
 
 namespace SGCrit.QGXG

@@ -19,7 +19,7 @@ Theorem 1.1], which are not needed for the equality.
 * `stmt_thm15_lab`: with no named input, the graph defined in Lean by the recursion (`QG labK n k`) is `XG(n,k)`.
 * `stmt_critical_rec`: with `KSRecEq` and [KS2, Theorem 1.1] as named inputs, every edge of `QG(n,k)` is critical
   (part of the second sentence of Theorem 1.5). `SGCrit.SpecJ` has a version that needs only the lower bound for the
-  chromatic number instead of [KS2, Theorem 1.1].
+  chromatic number instead of [KS2, Theorem 1.1], and `SGCrit.SpecK` one whose only named input is `KSRecEq`.
 
 They are proved in `SGCrit.QGXG.Thm15Rec`. The statement of Theorem 1.5 that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` is
 not formalized.

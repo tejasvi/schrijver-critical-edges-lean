@@ -20,7 +20,8 @@ combinatorial argument (`SGCrit.Fan`), so that the results that used them have n
 * `stmt_lemma51_critical_all`, `stmt_lemma61_critical_all`, `stmt_lemma62_critical_all`: Lemmas 5.1, 6.1 and 6.2,
   criticality.
 * `stmt_lemmaC_all`: the contraction lemma (Lemma 7.1), criticality.
-* `stmt_example124_all`: the example in `SG(12,4)` of Section 10: the edge is critical.
+* `stmt_example124_all`: the example in `SG(12,4)` of Section 11 (Section 10 in versions 5 and 6 of the note): the edge is
+  critical.
 
 They are proved in `SGCrit.Fan.Thms`, from the lower bound `SGCrit.Fan.not_colorable` (`SGCrit.Fan.Bound`).
 -/
@@ -101,7 +102,8 @@ def stmt_lemmaC_all : Prop :=
     V'.1 = pre x V.1 → W'.1 = pre x W.1 →
     IsCriticalEdge (SG (n - 2) (k - 1)) s(V', W') → IsCriticalEdge (SG n k) s(V, W)
 
-/-- The example in `SG(12,4)` of Section 10, with no named input: the edge `VW` is critical. -/
+/-- The example in `SG(12,4)` of Section 11 (Section 10 in versions 5 and 6 of the note), with no named input: the edge `VW`
+is critical. -/
 def stmt_example124_all : Prop :=
   IsCriticalEdge (SG 12 4) s(ex124V, ex124W)
 

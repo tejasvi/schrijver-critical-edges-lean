@@ -17,7 +17,8 @@ note, cf. [KS2, Theorem 1.1]).
   Theorem 1.5, without [KS2, Theorem 1.1] as a named input. The statement of Theorem 1.5 that `XG(n,k)` is a quadrangulation
   of `RP^{n-2k}` is not formalized.
 
-They are proved in `SGCrit.QGXG.Crit`.
+They are proved in `SGCrit.QGXG.Crit`. The lower bound for the chromatic number is proved in `SGCrit.QGXG.Low.Bound` (version 9
+of this record); `SGCrit.SpecK` has the statements without this hypothesis.
 -/
 
 namespace SGCrit.QGXG

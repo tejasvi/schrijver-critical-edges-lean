@@ -12,6 +12,7 @@ import SGCrit.QGXG.Thm15
 import SGCrit.QGXG.Thm15KS2
 import SGCrit.QGXG.Thm15Rec
 import SGCrit.QGXG.Crit
+import SGCrit.QGXG.CritAll
 import SGCrit.Fan.Thms
 
 /-!
@@ -75,7 +76,7 @@ derive a lower bound for colourings from it, and `SGCrit.Fan.Thms` proves the st
 (`SGCrit.Fan.ST20_all`, `SGCrit.Fan.ST20_strong_all`, `SGCrit.Fan.ST20_chromatic_all`), Theorems 1.1, 1.2 and 1.3
 (`SGCrit.Fan.critical_all`, `SGCrit.Fan.thm12_all`, `SGCrit.Fan.thm13_all`), the first sentence of Theorem 1.4 for
 `d = 5, 6, 7` (`SGCrit.Fan.thm14_all_567`), the criticality forms of Lemmas 5.1, 6.1, 6.2 and 7.1, and the criticality of
-the edge of `SG(12,4)` of Section 10 (`SGCrit.Fan.example124_all`).
+the edge of `SG(12,4)` of Section 10 of versions 5 and 6 of the note, Section 11 of version 7 (`SGCrit.Fan.example124_all`).
 
 For Section 9 it follows version 6 of the note. The equality `QG(n,k) = XG(n,k)` (Proposition 9.11) has one named input, the
 recursion of Lemma 9.8 with its inclusions in both directions (`SGCrit.QGXG.KSRecEq`): `SGCrit.QGXG.Conv` proves the descent
@@ -84,7 +85,18 @@ recursion of Lemma 9.8 with its inclusions in both directions (`SGCrit.QGXG.KSRe
 input (`SGCrit.QGXG.thm15_lab`). `SGCrit.QGXG.CoreDown` proves that `X ↦ core(X) - 1` is a homomorphism from `XG(n,k)` to
 `XG(n-2,k-1)` (Corollary 9.12). `SGCrit.QGXG.Col` and `SGCrit.QGXG.ColInd` construct, with no named input, a proper colouring
 of `XG(n,k)` without an edge with `n - 2k + 1` colours (Proposition 9.13; cf. [KS2, Theorem 1.1]). The statements are in
-`SGCrit.SpecJ`, their proofs in `SGCrit.QGXG.Crit`; every edge of `QG(n,k)` is critical, with two named inputs, the recursion
-and the lower bound `χ(QG(n,k)) ≥ n - 2k + 2` ([KS17, Theorem 1]) (`SGCrit.QGXG.qg_critical_rec`). The recursion itself, that
-lower bound, and the statement that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` are not proved here.
+`SGCrit.SpecJ`, their proofs in `SGCrit.QGXG.Crit`; there every edge of `QG(n,k)` is critical with two named inputs, the
+recursion and the lower bound `χ(QG(n,k)) ≥ n - 2k + 2` ([KS17, Theorem 1]) (`SGCrit.QGXG.qg_critical_rec`).
+
+Record version 9 accompanies version 7 of the note, which adds Proposition 9.16 and a new Section 10 (an ordered version of
+Schrijver's theorem: Theorem 1.6 and Corollary 1.7, not formalized here); the remarks are Section 11 there.
+`SGCrit.QGXG.Low.*` proves the lower bound `χ(XG(n,k)) ≥ n - 2k + 2`
+(Proposition 9.16) with no named input, by counting modulo 2 along the recursion of Kaiser and Stehlík: `SGCrit.QGXG.Low.Rec`
+and `SGCrit.QGXG.Low.Bd` define the chains and compute their boundary, and `SGCrit.QGXG.Low.Sign` has the counting step of
+Fan's lemma. With the colourings of `SGCrit.QGXG.xg_colorable` and of Proposition 9.13 this gives `χ(XG(n,k)) = n - 2k + 2` and
+that every edge of `XG(n,k)` is critical, with no named input (`SGCrit.QGXG.xg_chromatic`, `SGCrit.QGXG.xg_critical_all`; for
+the graph as defined in [KS2], `SGCrit.QGXG.xgks_all`), and Theorem 1.5, without the statement on the quadrangulation, has the
+recursion of Lemma 9.8 as its only named input (`SGCrit.QGXG.thm15_all`). The statements are in `SGCrit.SpecK`, their proofs in
+`SGCrit.QGXG.CritAll`. The recursion itself and the statement that `XG(n,k)` is a quadrangulation of `RP^{n-2k}` are not proved
+here.
 -/

@@ -1,86 +1,84 @@
 # Dependency order of the recorded build: one wave per line; every file imports only files of
 # earlier waves (and Mathlib). The build ran in two consecutive parts that continued the same
-# object directory: waves 1-55 and 56-83.
+# object directory: waves 1-51 and 52-81.
  1: SGCrit/Spec.lean SGCrit/Rup.lean SGCrit/GaleSign.lean SGCrit/Fan/Chain.lean
  2: SGCrit/Basic.lean SGCrit/Mask.lean SGCrit/Spec2.lean SGCrit/D5WGen.lean
  3: SGCrit/Structure.lean SGCrit/Cert.lean SGCrit/Spec3.lean SGCrit/D5WSteps.lean
  4: SGCrit/Count.lean SGCrit/Gen.lean SGCrit/Spec4.lean SGCrit/QGXG/Basic.lean
- 5: SGCrit/Key.lean SGCrit/Spec5.lean SGCrit/QGXG/Const.lean SGCrit/SpecD.lean
- 6: SGCrit/Special.lean SGCrit/SpecC.lean SGCrit/SpecE.lean SGCrit/QGXG/Move.lean
+ 5: SGCrit/Key.lean SGCrit/QGXG/Const.lean SGCrit/Spec5.lean SGCrit/SpecD.lean
+ 6: SGCrit/Special.lean SGCrit/QGXG/Move.lean SGCrit/SpecE.lean SGCrit/SpecC.lean
  7: SGCrit/Colouring.lean SGCrit/Example.lean SGCrit/SpecI.lean SGCrit/QGXG/L2.lean
- 8: SGCrit/Main.lean SGCrit/QGXG/L2b.lean SGCrit/D5WCheck.lean
- 9: SGCrit/Lemma51.lean SGCrit/QGXG/L2c.lean
+ 8: SGCrit/Main.lean SGCrit/QGXG/L2b.lean SGCrit/D5WCheck.lean SGCrit/QGXG/Low/Cochain.lean
+ 9: SGCrit/Lemma51.lean SGCrit/QGXG/L2c.lean SGCrit/QGXG/Low/Sign.lean
 10: SGCrit/Arc.lean SGCrit/QGXG/L3.lean SGCrit/Lemma61.lean
 11: SGCrit/Five.lean SGCrit/GaleComb.lean SGCrit/QGXG/L3b.lean SGCrit/Lemma61Gen.lean
-12: SGCrit/Arc6.lean SGCrit/Fan/Blocks.lean SGCrit/Cover.lean SGCrit/Gale.lean
-13: SGCrit/Lemma62.lean SGCrit/QGXG/L4a.lean SGCrit/BorsukHom.lean SGCrit/Six.lean
-14: SGCrit/SixTools.lean SGCrit/Fan/Bound.lean SGCrit/QGXG/KS2.lean SGCrit/QGXG/L4b.lean
-15: SGCrit/SixA.lean SGCrit/Lemma62Gen.lean SGCrit/RotEdge.lean SGCrit/QGXG/L4c.lean
-16: SGCrit/SixB.lean SGCrit/QGXG/Base.lean
-17: SGCrit/SixC.lean SGCrit/QGXG/Rec.lean
-18: SGCrit/SixD.lean SGCrit/QGXG/Conv.lean SGCrit/SpecF.lean
-19: SGCrit/SixE.lean SGCrit/QGXG/ConvRec.lean SGCrit/QGXG/CoreDown.lean SGCrit/QGXG/Thm15.lean
-20: SGCrit/FromBU.lean SGCrit/QGXG/Col.lean SGCrit/QGXG/Lab.lean SGCrit/SpecG.lean
-21: SGCrit/Contract.lean SGCrit/D5WSem.lean SGCrit/Example124.lean SGCrit/QGXG/ColInd.lean
-22: SGCrit/CorL.lean SGCrit/D5W.lean SGCrit/QGXG/Thm15KS2.lean SGCrit/SpecH.lean
-23: SGCrit/Thresh.lean SGCrit/QGXG/Thm15Rec.lean SGCrit/SpecJ.lean SGCrit/SmallReg.lean
-24: SGCrit/RotMask.lean SGCrit/D5/V4.lean SGCrit/D5/V5.lean SGCrit/D5/V3.lean
-25: SGCrit/D6/V4.lean SGCrit/CovChunks.lean SGCrit/QGXG/Crit.lean SGCrit/D6/V5.lean
-26: SGCrit/D6/C4h.lean SGCrit/D6/C4j.lean SGCrit/D6/C4l.lean
-27: SGCrit/D6/C4n.lean SGCrit/D6/C4b.lean SGCrit/D6/C4m.lean
-28: SGCrit/D6/C4o.lean SGCrit/D6/C4g.lean SGCrit/D6/C4k.lean
-29: SGCrit/D6/C4p.lean SGCrit/D6/C4i.lean SGCrit/D6/C4a.lean
-30: SGCrit/D7/V4.lean SGCrit/D7/V5.lean SGCrit/D5/C3b.lean SGCrit/D5/C3c.lean
-31: SGCrit/D6/C4f.lean SGCrit/D6/C4d.lean SGCrit/D7/C4at.lean
-32: SGCrit/D6/C4e.lean SGCrit/D6/C4c.lean SGCrit/D7/C4ad.lean
-33: SGCrit/D7/V6.lean SGCrit/D5/C3a.lean SGCrit/D5/C3d.lean
-34: SGCrit/D7/C4bi.lean SGCrit/D7/C4av.lean SGCrit/D7/C4bg.lean
-35: SGCrit/D6/C5b.lean SGCrit/D6/C5d.lean
-36: SGCrit/D7/C4bq.lean SGCrit/D7/C4ae.lean SGCrit/D7/C4af.lean
-37: SGCrit/D7/C4bo.lean SGCrit/D7/C4al.lean SGCrit/D7/C4an.lean
-38: SGCrit/D7/C4bm.lean SGCrit/D7/C4ap.lean SGCrit/D7/C4au.lean
-39: SGCrit/D7/C4bd.lean SGCrit/D7/C4ax.lean SGCrit/D7/C4ba.lean
-40: SGCrit/D7/C4bc.lean SGCrit/D7/C4bb.lean SGCrit/D7/C4aa.lean
-41: SGCrit/D7/C4bp.lean SGCrit/D7/C4ac.lean SGCrit/D7/C4ag.lean
-42: SGCrit/D7/C4bn.lean SGCrit/D7/C4ah.lean SGCrit/D7/C4ai.lean
-43: SGCrit/D7/C4bl.lean SGCrit/D7/C4aj.lean SGCrit/D7/C4ak.lean
-44: SGCrit/D7/C4bk.lean SGCrit/D7/C4am.lean SGCrit/D7/C4ao.lean
-45: SGCrit/D7/C4bj.lean SGCrit/D7/C4ar.lean SGCrit/D7/C4as.lean
-46: SGCrit/D7/C4bh.lean SGCrit/D7/C4aw.lean SGCrit/D7/C4ay.lean
-47: SGCrit/D7/C4bf.lean SGCrit/D7/C4be.lean SGCrit/D7/C4ab.lean
-48: SGCrit/D6/C5a.lean SGCrit/D6/C5c.lean
-49: SGCrit/D7/C4az.lean SGCrit/D5/C3e.lean SGCrit/D5/C3f.lean
-50: SGCrit/D7/C4aq.lean SGCrit/D5/C4b.lean SGCrit/D5/C4a.lean
-51: SGCrit/D7/C5f.lean SGCrit/D7/C5d.lean SGCrit/D7/Cov4a.lean
-52: SGCrit/D7/C5e.lean SGCrit/D7/C5b.lean
-53: SGCrit/D7/C6a.lean SGCrit/D5/Cov.lean
-54: SGCrit/D6/Cov4.lean
-55: SGCrit/D7/C5c.lean SGCrit/D7/C5a.lean SGCrit/D5Thm.lean
-56: SGCrit/D7/Cov4f.lean
-57: SGCrit/D7/C6b.lean SGCrit/D7/C6c.lean SGCrit/D7/Cov5a.lean
-58: SGCrit/D7/C6d.lean SGCrit/Thm14.lean SGCrit/D7/Cov4b.lean
-59: SGCrit/D7/Cov5c.lean SGCrit/D7/Cov6a.lean
-60: SGCrit/D7/Cov4d.lean
-61: SGCrit/D6/Cov5.lean
-62: SGCrit/D7/Cov4e.lean SGCrit/D6Thm.lean
-63: SGCrit/D7/Cov6i.lean SGCrit/D7/Cov6b.lean
-64: SGCrit/D7/Cov4h.lean
-65: SGCrit/D7/Cov6h.lean
-66: SGCrit/D7/Cov6f.lean SGCrit/D7/Cov6o.lean
-67: SGCrit/D7/Cov6g.lean SGCrit/D7/Cov6q.lean
-68: SGCrit/D7/Cov6e.lean SGCrit/D7/Cov5e.lean
-69: SGCrit/D7/Cov6d.lean SGCrit/D7/Cov5b.lean
-70: SGCrit/D7/Cov4c.lean
-71: SGCrit/D7/Cov5d.lean SGCrit/D7/Cov6l.lean
-72: SGCrit/D7/Cov6m.lean SGCrit/D7/Cov6k.lean
-73: SGCrit/D7/Cov6j.lean SGCrit/D7/Cov6p.lean
-74: SGCrit/D7/Cov6n.lean SGCrit/D7/Cov5.lean
-75: SGCrit/D7/Cov4g.lean
-76: SGCrit/D7/Cov6c.lean
-77: SGCrit/D7/Cov4i.lean SGCrit/D7/Cov6.lean
-78: SGCrit/D7/Cov4.lean
-79: SGCrit/D7Thm.lean
-80: SGCrit/Thm14All.lean
-81: SGCrit/Fan/Thms.lean
-82: SGCrit.lean
-83: AxiomsCheck/SGCritAxioms.lean
+12: SGCrit/Arc6.lean SGCrit/Cover.lean SGCrit/Fan/Blocks.lean SGCrit/Gale.lean
+13: SGCrit/Lemma62.lean SGCrit/QGXG/L4a.lean SGCrit/Six.lean SGCrit/BorsukHom.lean
+14: SGCrit/SixTools.lean SGCrit/Fan/Bound.lean SGCrit/Lemma62Gen.lean SGCrit/QGXG/KS2.lean
+15: SGCrit/SixA.lean SGCrit/QGXG/L4b.lean SGCrit/RotEdge.lean
+16: SGCrit/SixB.lean SGCrit/QGXG/L4c.lean
+17: SGCrit/SixC.lean SGCrit/QGXG/Base.lean
+18: SGCrit/SixD.lean SGCrit/QGXG/Rec.lean
+19: SGCrit/SixE.lean SGCrit/QGXG/Conv.lean SGCrit/SpecF.lean
+20: SGCrit/FromBU.lean SGCrit/QGXG/CoreDown.lean SGCrit/QGXG/Thm15.lean SGCrit/SpecG.lean
+21: SGCrit/Contract.lean SGCrit/D5WSem.lean SGCrit/Example124.lean SGCrit/QGXG/ConvRec.lean
+22: SGCrit/CorL.lean SGCrit/D5W.lean SGCrit/QGXG/Col.lean SGCrit/QGXG/Lab.lean
+23: SGCrit/Thresh.lean SGCrit/QGXG/Thm15KS2.lean SGCrit/SpecH.lean SGCrit/QGXG/ColInd.lean
+24: SGCrit/RotMask.lean SGCrit/QGXG/Thm15Rec.lean SGCrit/SpecJ.lean SGCrit/D5/V3.lean
+25: SGCrit/D6/V4.lean SGCrit/D5/V4.lean SGCrit/CovChunks.lean SGCrit/QGXG/Crit.lean
+26: SGCrit/D6/C4p.lean SGCrit/D6/C4e.lean SGCrit/D6/C4m.lean
+27: SGCrit/D7/V4.lean SGCrit/SmallReg.lean SGCrit/D5/V5.lean SGCrit/D6/V5.lean
+28: SGCrit/D6/C4l.lean SGCrit/D6/C4h.lean SGCrit/D7/C4ax.lean
+29: SGCrit/D6/C4n.lean SGCrit/D6/C4f.lean SGCrit/D6/C4j.lean
+30: SGCrit/D7/V6.lean SGCrit/D5/C3c.lean SGCrit/D5/C3d.lean SGCrit/SpecK.lean
+31: SGCrit/D6/C4k.lean SGCrit/D6/C4c.lean SGCrit/D6/C4d.lean
+32: SGCrit/D6/C4i.lean SGCrit/D7/C4ac.lean SGCrit/D7/C4ae.lean SGCrit/QGXG/Low/Verts.lean
+33: SGCrit/D6/C4o.lean SGCrit/D6/C4a.lean SGCrit/D6/C4b.lean
+34: SGCrit/D6/C4g.lean SGCrit/D7/C4at.lean SGCrit/D7/C4bf.lean
+35: SGCrit/D7/C4bo.lean SGCrit/D7/C4aa.lean SGCrit/D7/C4ab.lean SGCrit/QGXG/Low/Rec.lean
+36: SGCrit/D7/C4bn.lean SGCrit/D7/C4ad.lean SGCrit/D7/C4ah.lean SGCrit/QGXG/Low/Bd.lean
+37: SGCrit/D7/C4bm.lean SGCrit/D7/C4ai.lean SGCrit/D7/C4aj.lean SGCrit/QGXG/Low/Bound.lean
+38: SGCrit/D7/C4bl.lean SGCrit/D7/C4ak.lean SGCrit/D7/C4an.lean SGCrit/QGXG/CritAll.lean
+39: SGCrit/D7/C4bk.lean SGCrit/D7/C4ao.lean SGCrit/D7/C4ap.lean
+40: SGCrit/D7/C4bj.lean SGCrit/D7/C4aq.lean SGCrit/D7/C4au.lean
+41: SGCrit/D7/C4bi.lean SGCrit/D7/C4av.lean SGCrit/D7/C4bb.lean
+42: SGCrit/D7/C4bg.lean SGCrit/D7/C4bc.lean SGCrit/D7/C4bd.lean
+43: SGCrit/D7/C4be.lean SGCrit/D7/C4af.lean SGCrit/D7/C4ag.lean
+44: SGCrit/D7/C4bq.lean SGCrit/D7/C4al.lean SGCrit/D7/C4am.lean
+45: SGCrit/D7/C4bp.lean SGCrit/D7/C4ar.lean SGCrit/D7/C4as.lean
+46: SGCrit/D7/C4ba.lean SGCrit/D7/C4aw.lean SGCrit/D7/C4ay.lean
+47: SGCrit/D7/C4az.lean SGCrit/D7/C6c.lean SGCrit/D7/C4bh.lean
+48: SGCrit/D6/C5a.lean SGCrit/D6/C5d.lean
+49: SGCrit/D6/C5c.lean SGCrit/D6/C5b.lean
+50: SGCrit/D7/C6b.lean SGCrit/D7/Cov4i.lean
+51: SGCrit/D6/Cov4.lean
+52: SGCrit/D7/C6a.lean SGCrit/D7/Cov4g.lean
+53: SGCrit/D7/V5.lean SGCrit/D7/Cov4a.lean SGCrit/D5/C3b.lean SGCrit/D5/C3a.lean
+54: SGCrit/D7/Cov4f.lean
+55: SGCrit/D7/C5f.lean SGCrit/D7/C5e.lean
+56: SGCrit/D7/C5d.lean SGCrit/D7/C5a.lean SGCrit/D5/C3e.lean
+57: SGCrit/D7/C5c.lean SGCrit/D7/C5b.lean SGCrit/D5/C3f.lean
+58: SGCrit/D7/C6d.lean SGCrit/D5/C4a.lean SGCrit/D5/C4b.lean
+59: SGCrit/D7/Cov4h.lean SGCrit/D7/Cov5a.lean
+60: SGCrit/D7/Cov4e.lean SGCrit/D7/Cov6a.lean
+61: SGCrit/D7/Cov4d.lean
+62: SGCrit/D7/Cov6h.lean SGCrit/D5/Cov.lean
+63: SGCrit/D6/Cov5.lean SGCrit/D5Thm.lean
+64: SGCrit/D7/Cov6i.lean SGCrit/D7/Cov5e.lean
+65: SGCrit/D7/Cov6e.lean SGCrit/D7/Cov4b.lean
+66: SGCrit/D7/Cov6g.lean SGCrit/D7/Cov6b.lean
+67: SGCrit/D7/Cov6j.lean SGCrit/D7/Cov6p.lean
+68: SGCrit/D7/Cov5c.lean SGCrit/Thm14.lean
+69: SGCrit/D7/Cov6m.lean SGCrit/D7/Cov6l.lean
+70: SGCrit/D7/Cov6d.lean SGCrit/D7/Cov6o.lean
+71: SGCrit/D7/Cov6f.lean SGCrit/D7/Cov6k.lean
+72: SGCrit/D7/Cov4c.lean SGCrit/D6Thm.lean
+73: SGCrit/D7/Cov6c.lean SGCrit/D7/Cov5b.lean
+74: SGCrit/D7/Cov6n.lean SGCrit/D7/Cov5d.lean
+75: SGCrit/D7/Cov6q.lean SGCrit/D7/Cov4.lean SGCrit/D7/Cov5.lean
+76: SGCrit/D7/Cov6.lean
+77: SGCrit/D7Thm.lean
+78: SGCrit/Thm14All.lean
+79: SGCrit/Fan/Thms.lean
+80: SGCrit.lean
+81: AxiomsCheck/SGCritAxioms.lean
