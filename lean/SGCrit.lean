@@ -17,6 +17,7 @@ import SGCrit.Fan.Thms
 import SGCrit.Ordered.Ramsey
 import SGCrit.Ordered.Circular
 import SGCrit.Shape.LongThm
+import SGCrit.Shape.ChainThm
 import SGCrit.D8All
 import SGCrit.D9All
 
@@ -128,7 +129,7 @@ versions 4 to 7, for `d = 5, 6, 7`, are contained in parts (i) and (ii).
   edge; nothing is proved about them.
 * Theorem 4.2 and Corollary 4.3: an interlacing edge `VW` of `SG(2k+d,k)`, `d ≥ 1`, such that no two elements outside `V ∪ W` are
   consecutive is critical if `V ∪ W` contains `d + 2` consecutive elements (`SGCrit.Shape.long_critical`), in particular if
-  `k > d(d + 1)/2` (`SGCrit.Shape.isolated_critical`). Theorem 4.4 and Lemma 4.5 are not formalized.
+  `k > d(d + 1)/2` (`SGCrit.Shape.isolated_critical`). Theorem 4.4 and Lemma 4.5 follow in record version 12.
 `SGCrit.Shape.Word` describes an interlacing edge of `SG(2k+d,k)`, up to rotation and reflection, by the word of the `d` component sizes
 (`0` inside a run of elements outside `V ∪ W`), on which the contraction lemma acts by subtracting `2` from an entry `≥ 3`.
 `SGCrit.Shape.Star` checks colourings whose classes are stars with few exceptions, by bitwise operations on numbers that describe all
@@ -136,4 +137,11 @@ vertices at once; `SGCrit.Shape.Table` computes these numbers for `d = 9` by a r
 and `SGCrit.Shape.Zero` reduce all levels `k` to finitely many words. The data are in `SGCrit.D8.*` and `SGCrit.D9.*`.
 `SGCrit.Shape.LongKey`, `SGCrit.Shape.LongCol` and `SGCrit.Shape.LongThm` prove the result for every `d` with the colouring of Section 3
 of the note, where a long component of `C_n[V ∪ W]` takes the place of the regular end.
+
+Record version 12 adds Theorem 4.4 and Lemma 4.5 of version 8 of the note, with no named input: a long run of elements outside `V ∪ W` may
+follow the long component, under conditions on the lengths of the runs and on the special edges (`SGCrit.Shape.chain_critical`; statement
+in `SGCrit.SpecN`; colouring part `SGCrit.Shape.chain_colouring`). For the special edges whose first flipped component comes just after this
+run, the colouring uses a chain of further special vertices (`SGCrit.Shape.ChainKey`). Lemma 4.5 (`SGCrit.Shape.CEdge.lemma45` in
+`SGCrit.Shape.ChainStuck`) describes the vertices that meet the complement of `V ∪ W` and all of whose elements there are blocked;
+`SGCrit.Shape.ChainCol` has the colouring, and `SGCrit.Shape.ChainThm` the theorem.
 -/
